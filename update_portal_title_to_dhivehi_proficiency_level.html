@@ -1,0 +1,2801 @@
+<!DOCTYPE html>
+<html lang="dv" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ދަރިވަރުންގެ ދިވެހިބަހުގެ ފެންވަރު ހުރި ގޮތް</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Faruma&family=Noto+Sans+Thaana:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --font-thaana: 'Faruma', 'MV Faseyha', 'Noto Sans Thaana', sans-serif;
+    }
+    html, body {
+      font-family: var(--font-thaana);
+      background-color: #f0f6fc;
+      color: #0f2942;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .banner-dark-blue {
+      background: linear-gradient(135deg, #162a45 0%, #1d395c 52%, #244773 100%);
+    }
+    .sheet-input {
+      width: 100%;
+      text-align: center;
+      font-weight: 600;
+      border-radius: 0.5rem;
+      border: 1.5px solid #bfdbfe;
+      background-color: #ffffff;
+      color: #0f2942;
+      padding: 0.4rem 0.35rem;
+      transition: all 0.15s ease;
+    }
+    .sheet-input:focus {
+      outline: none;
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.18);
+      background-color: #eff6ff;
+    }
+    .sheet-input.invalid-mark {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      color: #991b1b !important;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #e0eefb;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #93c5fd;
+      border-radius: 999px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Runtime Notice Banner (shown only if an unexpected error occurs) -->
+  <div id="runtimeErrorBox" class="hidden bg-red-50 border-b border-red-300 text-red-900 px-4 py-2 text-xs no-print">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <span id="runtimeErrorText"></span>
+      <button type="button" onclick="resetPortalData()" class="px-3 py-1 rounded-lg bg-red-700 text-white font-semibold">ޑޭޓާ އަލުން ލޯޑުކުރޭ</button>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toastBanner" class="fixed bottom-5 left-5 z-50 hidden max-w-md rounded-2xl bg-slate-900 text-white px-4 py-3 text-sm shadow-xl border border-blue-400/30 no-print">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- Top Dark Blue Banner -->
+  <header class="banner-dark-blue text-white shadow-lg border-b border-blue-900/60 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold bg-blue-400/20 text-blue-100 border border-blue-300/30">
+              ދިވެހި މާއްދާ — ޑައިގުނޯސްޓިކް ޕޯޓަލް
+            </span>
+            <span id="permissionBadge" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold bg-sky-400/20 text-sky-100 border border-sky-300/30">
+              ހުރިހާ ކުލާހަކަށް ހުއްދަ އޮތް އެޑްމިން ވިއު
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            ދަރިވަރުންގެ ދިވެހިބަހުގެ ފެންވަރު ހުރި ގޮތް
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-100/85 mt-0.5">
+            އަޑުއެހުން، ބެލުން، ކިޔުން، ލިޔުން — އޮޓޯމެޓިކް ޑައިގުނޯސްޓިކް ރިޕޯޓު އަދި ކުލާސްތަކުގެ ޙާލަތު
+          </p>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openShareModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition">
+            މުދައްރިސުންނަށް ލިންކު ހިއްސާކުރޭ
+          </button>
+          <button type="button" onclick="exportJSON()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition">
+            JSON ޑައުންލޯޑް
+          </button>
+          <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition">
+            CSV ޑައުންލޯޑް
+          </button>
+          <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition">
+            ޕްރިންޓުކުރޭ
+          </button>
+          <button type="button" onclick="resetPortalData()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500/30 hover:bg-sky-500/45 text-white border border-sky-300/40 transition">
+            ސާންޕަލް ޑޭޓާ އަލުން ލޯޑުކުރޭ
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Section Tabs -->
+      <nav class="mt-4 pt-3 border-t border-white/15 flex flex-wrap gap-2" aria-label="މައިގަނޑު ބައިތައް">
+        <button id="tab-bandeyri" type="button" onclick="switchSection('bandeyri')" class="nav-tab px-4 py-2.5 rounded-xl text-sm font-bold transition bg-white text-slate-900 shadow">
+          ބަނޑޭރި (ޑޭޝްބޯޑު)
+        </button>
+        <button id="tab-roster" type="button" onclick="switchSection('roster')" class="nav-tab px-4 py-2.5 rounded-xl text-sm font-bold transition bg-white/10 text-blue-100 hover:bg-white/20">
+          ކުލާސްތަކާއި ދަރިވަރުންގެ ލިސްޓު
+        </button>
+        <button id="tab-marks" type="button" onclick="switchSection('marks')" class="nav-tab px-4 py-2.5 rounded-xl text-sm font-bold transition bg-white/10 text-blue-100 hover:bg-white/20">
+          މާކުސް އެންޓަރކުރުން (ޝީޓް ގްރިޑް)
+        </button>
+        <button id="tab-analysis" type="button" onclick="switchSection('analysis')" class="nav-tab px-4 py-2.5 rounded-xl text-sm font-bold transition bg-white/10 text-blue-100 hover:bg-white/20">
+          އެނަލިސިސް އަދި ރިޕޯޓު
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: BANDEYRI (DASHBOARD)                                     -->
+    <!-- =================================================================== -->
+    <section id="section-bandeyri" class="space-y-6">
+      <!-- Top KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm">
+          <div class="text-xs font-semibold text-blue-700">ސްކޫލުގެ އެވްރެޖް އިންސައްތަ</div>
+          <div id="kpiSchoolAvg" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">%0.0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm">
+          <div class="text-xs font-semibold text-blue-700">ޖުމުލަ ދަރިވަރުން</div>
+          <div id="kpiTotalStudents" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">0</div>
+          <div id="kpiTotalClasses" class="text-xs text-slate-500 mt-1">0 ކުލާސް</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm">
+          <div class="text-xs font-semibold text-blue-700">ފާސްވި / މާސްޓަރީ އިންސައްތަ</div>
+          <div id="kpiMasteryRate" class="text-2xl sm:text-3xl font-bold text-blue-900 mt-1">%0.0</div>
+          <div class="text-xs text-slate-500 mt-1">ކޮންމެ ބަޔަކުން ½ މާކުސް ނުވަތަ %50+</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm">
+          <div class="text-xs font-semibold text-blue-700">އެންމެ ބަލިކަށި ޓެސްޓު ބައި</div>
+          <div id="kpiWeakestSkill" class="text-xl sm:text-2xl font-bold text-red-600 mt-1">-</div>
+          <div id="kpiWeakestSkillAvg" class="text-xs text-slate-500 mt-1">އެވްރެޖް: %0.0</div>
+        </div>
+      </div>
+
+      <!-- Part 1 & Part 2: Whole School Class Average + Whole School 4-Skill Line Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Part 1: Whole School Class Average Chart -->
+        <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm flex flex-col">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">1. މުޅި ސްކޫލުގެ ކުލާސްތަކުގެ އެވްރެޖް ނަތީޖާ</h2>
+              <p class="text-xs text-slate-500">ކޮންމެ ކުލާހެއްގެ ޖުމުލަ އެވްރެޖް އިންސައްތަ</p>
+            </div>
+            <button type="button" onclick="copyChartImage('schoolClassAvgChart', 'ކުލާސްތަކުގެ އެވްރެޖް ގުރާފު')" class="no-print px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition">
+              ގުރާފު ކޮޕީކުރޭ
+            </button>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="schoolClassAvgChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Part 2: Whole School 4-Skill Line Chart -->
+        <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm flex flex-col">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">2. މުޅި ސްކޫލުގެ 4 ބައިގެ ޖުމުލަ ލައިން ގުރާފު</h2>
+              <div class="flex flex-wrap items-center gap-3 mt-1 text-xs font-semibold">
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-red-600 inline-block"></span>ލިޔުން</span>
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span>އަޑުއެހުން</span>
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-green-600 inline-block"></span>ބެލުން</span>
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-orange-600 inline-block"></span>ކިޔުން</span>
+              </div>
+            </div>
+            <button type="button" onclick="copyChartImage('schoolFourSkillsLineChart', '4 ބައިގެ ލައިން ގުރާފު')" class="no-print px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition">
+              ގުރާފު ކޮޕީކުރޭ
+            </button>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="schoolFourSkillsLineChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Whole School 4-Skill Aggregate Pie Chart -->
+      <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">މުޅި ސްކޫލުގެ ދިވެހިބަހުގެ ފެންވަރު — 4 ބައިގެ ޖުމުލަ ޕައި ޗާޓު</h2>
+            <p class="text-xs text-slate-500">އަޑުއެހުން، ބެލުން، ކިޔުން އަދި ލިޔުން ވަކިން ޖުމުލަކޮށް އަޅާކިޔުން</p>
+          </div>
+          <button type="button" onclick="copyChartImage('schoolFourSkillsPieChart', '4 ބައިގެ ޕައި ޗާޓު')" class="no-print self-start sm:self-auto px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition">
+            ގުރާފު ކޮޕީކުރޭ
+          </button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 relative h-72 w-full">
+            <canvas id="schoolFourSkillsPieChart"></canvas>
+          </div>
+          <div id="schoolSkillPieSummaryCards" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Part 3: Selected Class 4-Skill Line Chart -->
+      <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">3. ކުލާހުގެ މުޅި ޕަރފޯމަންސް (4 ބައިގެ ލައިން ގުރާފު)</h2>
+            <p class="text-xs text-slate-500">ކުލާހެއް ސެލެކްޓްކުރުމުން އެ ކުލާހުގެ ދަރިވަރުންގެ 4 ބައިގެ ނަތީޖާ ފެންނާނެއެވެ</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <label for="dashboardClassSelect" class="text-xs font-bold text-blue-900">ކުލާސް އިޚުތިޔާރުކުރޭ:</label>
+            <select id="dashboardClassSelect" onchange="selectDashboardClass(this.value)" class="px-3.5 py-2 rounded-xl border border-blue-300 bg-blue-50/60 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+            <button type="button" onclick="copyChartImage('selectedClassChart', 'ކުލާހުގެ ޕަރފޯމަންސް ގުރާފު')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition">
+              ގުރާފު ކޮޕީކުރޭ
+            </button>
+          </div>
+        </div>
+        <div id="dashboardClassChips" class="flex flex-wrap gap-1.5 mb-4 no-print"></div>
+        <div class="relative h-80 w-full">
+          <canvas id="selectedClassChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Part 4: Per-Grade Class Line Charts -->
+      <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">4. ގުރޭޑުތަކުގެ ފެންވަރު (ގުރޭޑު / ކުލާސް ސެލެކްޓުކޮށްގެން ލައިން ގުރާފުން)</h2>
+            <p class="text-xs text-slate-500">ގުރޭޑެއް ސެލެކްޓުކުރުމުން އެ ގުރޭޑެއްގައި ހިމެނޭ ކުލާސްތައް އެކަނި އެއް ލައިން ގުރާފަކުން ފެންނާނެއެވެ</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <label for="gradeFilterSelect" class="text-xs font-bold text-blue-900">ގުރޭޑު / ކުލާސް:</label>
+            <select id="gradeFilterSelect" onchange="selectGradeOrClassView(this.value)" class="px-3.5 py-2 rounded-xl border border-blue-300 bg-blue-50/60 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+          </div>
+        </div>
+        <div id="gradeFilterChips" class="flex flex-wrap gap-1.5 no-print"></div>
+        <div id="gradeChartsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: CLASSES & STUDENT ROSTER                                 -->
+    <!-- =================================================================== -->
+    <section id="section-roster" class="hidden space-y-6">
+      <!-- Class Tabs & Add Class -->
+      <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">ކުލާސްތަކުގެ ދަރިވަރުންގެ ލިސްޓު</h2>
+            <p class="text-xs text-slate-500">ތަރުތީބު: އިންޑެކްސް &gt; ނަން &gt; ޖިންސް &gt; ކުލާސް</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <input id="newClassNameInput" type="text" placeholder="އާ ކުލާހުގެ ނަން (މިސާލު: 3C)" class="px-3 py-2 rounded-xl border border-blue-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <button type="button" onclick="addNewClass()" class="px-4 py-2 rounded-xl text-sm font-bold bg-blue-700 hover:bg-blue-800 text-white transition">
+              + ކުލާސް އިތުރުކުރޭ
+            </button>
+          </div>
+        </div>
+        <div id="rosterClassTabs" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Add Single Student Form -->
+      <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm no-print">
+        <h3 class="text-sm font-bold text-blue-900 mb-3">ވަކި ދަރިވަރަކު އިތުރުކުރުން</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <input id="singleIndexInput" type="text" placeholder="އިންޑެކްސް ނަންބަރު" class="px-3 py-2 rounded-xl border border-blue-200 text-sm" />
+          <input id="singleNameInput" type="text" placeholder="ދަރިވަރުގެ ފުރިހަމަ ނަން" class="px-3 py-2 rounded-xl border border-blue-200 text-sm" />
+          <select id="singleGenderInput" class="px-3 py-2 rounded-xl border border-blue-200 text-sm bg-white">
+            <option value="M">ފިރިހެން (M)</option>
+            <option value="F">އަންހެން (F)</option>
+          </select>
+          <input id="singleClassInput" type="text" placeholder="ކުލާސް (މިސާލު: 1A)" class="px-3 py-2 rounded-xl border border-blue-200 text-sm" />
+          <button type="button" onclick="addSingleStudent()" class="px-4 py-2 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white transition">
+            ދަރިވަރު އިތުރުކުރޭ
+          </button>
+        </div>
+      </div>
+
+      <!-- Bulk Paste & File Import -->
+      <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm space-y-4 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">އެއްފަހަރާ ގިނަ ދަރިވަރުން ޕޭސްޓުކުރުން / ފައިލް އަޕްލޯޑުކުރުން (Bulk Paste)</h3>
+            <p class="text-xs text-slate-500">އެކްސެލް ނުވަތަ ގޫގުލް ޝީޓުން ކޮޕީކޮށްފައިވާ ލިސްޓު «އިންޑެކްސް &gt; ނަން &gt; ޖިންސް &gt; ކުލާސް» ތަރުތީބުން ޕޭސްޓުކުރައްވާ. ކުލާސްތައް އޮޓޯއިން ވަކިކުރެވޭނެއެވެ.</p>
+          </div>
+          <label class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 cursor-pointer transition">
+            CSV / TXT ފައިލް ނަންގަވާ
+            <input type="file" accept=".csv,.tsv,.txt" onchange="handleRosterFileUpload(event)" class="hidden" />
+          </label>
+        </div>
+
+        <textarea id="bulkPasteTextarea" rows="5" placeholder="މިސާލު:&#10;4143	އައިދު ބިން ސިމާލް	M	1A&#10;4141	އަކިލް އާދަމް މޫސާ	M	1A" class="w-full rounded-xl border border-blue-200 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 custom-scroll"></textarea>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="previewBulkRoster()" class="px-4 py-2 rounded-xl text-sm font-bold bg-blue-700 hover:bg-blue-800 text-white transition">
+            ޕްރިވިއު ބަލައި ޗެކްކުރޭ
+          </button>
+          <button type="button" onclick="clearBulkPreview()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            ސާފުކުރޭ
+          </button>
+        </div>
+
+        <!-- Bulk Preview Box -->
+        <div id="bulkPreviewContainer" class="hidden border border-blue-200 rounded-xl p-4 bg-blue-50/40 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div id="bulkPreviewSummary" class="text-xs sm:text-sm font-bold text-blue-950"></div>
+            <button type="button" onclick="confirmBulkImport()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-700 hover:bg-blue-800 text-white transition">
+              ރަނގަޅު ލިސްޓު ސޭވްކުރޭ
+            </button>
+          </div>
+          <div class="max-h-64 overflow-y-auto custom-scroll bg-white rounded-xl border border-blue-100">
+            <table class="w-full text-xs sm:text-sm text-right">
+              <thead class="bg-blue-100/70 text-blue-950 sticky top-0">
+                <tr>
+                  <th class="p-2.5">#</th>
+                  <th class="p-2.5">އިންޑެކްސް</th>
+                  <th class="p-2.5">ނަން</th>
+                  <th class="p-2.5">ޖިންސް</th>
+                  <th class="p-2.5">ކުލާސް</th>
+                  <th class="p-2.5">ޙާލަތު</th>
+                </tr>
+              </thead>
+              <tbody id="bulkPreviewTbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Class Students Table -->
+      <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h3 id="rosterCurrentClassTitle" class="text-base font-bold text-slate-900">ކުލާހުގެ ދަރިވަރުން</h3>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <input id="rosterSearchInput" type="text" oninput="renderRosterSection()" placeholder="ނަން ނުވަތަ އިންޑެކްސް ހޯއްދަވާ..." class="px-3 py-1.5 rounded-xl border border-blue-200 text-xs sm:text-sm" />
+            <button type="button" onclick="deleteActiveClass()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition">
+              މި ކުލާސް ފޮހެލާ
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-sm text-right">
+            <thead class="bg-blue-50 text-blue-950 border-b border-blue-200">
+              <tr>
+                <th class="p-3 w-12">ތ.</th>
+                <th class="p-3">އިންޑެކްސް</th>
+                <th class="p-3">ދަރިވަރުގެ ނަން</th>
+                <th class="p-3">ޖިންސް</th>
+                <th class="p-3">ކުލާސް</th>
+                <th class="p-3 no-print">ޢަމަލުތައް</th>
+              </tr>
+            </thead>
+            <tbody id="rosterStudentsTbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: SHEET STYLE MARKS ENTRY GRID                             -->
+    <!-- =================================================================== -->
+    <section id="section-marks" class="hidden space-y-6">
+      <!-- Class Tabs & Top Max Marks Boxes -->
+      <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">މާކުސް އެންޓަރކުރުން (ޝީޓް ސްޓައިލް ގްރިޑް)</h2>
+            <p class="text-xs text-slate-500">Tab، Enter އަދި Arrow keys ބޭނުންކޮށްގެން އަވަހަށް މާކުސް ޖައްސަވާ. ކޮންމެ ބަޔަކުން ފާސްވާނީ ½ މާކުސް ލިބުމުންނެވެ.</p>
+          </div>
+          <div id="marksClassTabs" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Top Skill Max Marks Boxes & Auto Total -->
+        <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 space-y-3">
+          <div class="text-xs sm:text-sm font-bold text-blue-950">
+            ޕޭޕަރުގައި ހިމެނޭ ބައިތަކުގެ ޖުމުލަ މާކުސް (މަތީ ޖުމުލަ މާކުސް)
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div class="bg-white rounded-xl p-3 border border-blue-200">
+              <label for="maxMarkListening" class="block text-xs font-bold text-blue-700 mb-1">އަޑުއެހުން</label>
+              <input id="maxMarkListening" type="number" min="1" step="0.5" onchange="updateSkillMaxMark('listening', this.value)" class="sheet-input" />
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-blue-200">
+              <label for="maxMarkViewing" class="block text-xs font-bold text-green-700 mb-1">ބެލުން</label>
+              <input id="maxMarkViewing" type="number" min="1" step="0.5" onchange="updateSkillMaxMark('viewing', this.value)" class="sheet-input" />
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-blue-200">
+              <label for="maxMarkReading" class="block text-xs font-bold text-orange-700 mb-1">ކިޔުން</label>
+              <input id="maxMarkReading" type="number" min="1" step="0.5" onchange="updateSkillMaxMark('reading', this.value)" class="sheet-input" />
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-blue-200">
+              <label for="maxMarkWriting" class="block text-xs font-bold text-red-700 mb-1">ލިޔުން</label>
+              <input id="maxMarkWriting" type="number" min="1" step="0.5" onchange="updateSkillMaxMark('writing', this.value)" class="sheet-input" />
+            </div>
+            <div class="col-span-2 bg-blue-900 text-white rounded-xl p-3 flex flex-col justify-center">
+              <span class="text-xs text-blue-200 font-semibold">ޖުމުލަ މާކުސް (އޮޓޯ)</span>
+              <span id="autoTotalMaxMarks" class="text-xl sm:text-2xl font-bold mt-0.5">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marks Grid Table -->
+      <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h3 id="marksGridClassTitle" class="text-base font-bold text-slate-900">މާކުސް ޝީޓު</h3>
+          <div id="marksValidationAlert" class="hidden text-xs font-bold text-red-700 bg-red-50 border border-red-200 px-3 py-1.5 rounded-xl">
+            ބައެއް މާކުސްތައް 0 އަށް ވުރެ ކުޑަ ނުވަތަ އެންމެ މަތީ މާކުހަށް ވުރެ ބޮޑު!
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll">
+          <table id="marksSheetTable" class="w-full text-xs sm:text-sm text-right border-collapse">
+            <thead class="bg-blue-50 text-blue-950 border-b-2 border-blue-200">
+              <tr>
+                <th class="p-2.5 w-10">ތ.</th>
+                <th class="p-2.5">އިންޑެކްސް</th>
+                <th class="p-2.5 min-w-[160px]">ދަރިވަރުގެ ނަން</th>
+                <th id="thSkillListening" class="p-2.5 text-center text-blue-700">އަޑުއެހުން</th>
+                <th id="thSkillViewing" class="p-2.5 text-center text-green-700">ބެލުން</th>
+                <th id="thSkillReading" class="p-2.5 text-center text-orange-700">ކިޔުން</th>
+                <th id="thSkillWriting" class="p-2.5 text-center text-red-700">ލިޔުން</th>
+                <th class="p-2.5 text-center">ޖުމުލަ</th>
+                <th class="p-2.5 text-center">އިންސައްތަ</th>
+                <th class="p-2.5 text-center">ޑައިގުނޯސްޓިކް ފެންވަރު</th>
+                <th class="p-2.5 min-w-[200px]">ބައިތަކުގެ ރިމާކުސް</th>
+              </tr>
+            </thead>
+            <tbody id="marksSheetTbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: DIAGNOSTIC ANALYSIS & REPORT                             -->
+    <!-- =================================================================== -->
+    <section id="section-analysis" class="hidden space-y-6">
+      <!-- Report Controls -->
+      <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">އޮޓޯމެޓިކް ޑައިގުނޯސްޓިކް އެނަލިސިސް އަދި ރިޕޯޓު</h2>
+          <p class="text-xs text-slate-500">ވަކިވަކި ދަރިވަރުން، ކުލާހުގެ ޚުލާޞާ، ޖިންސްގެ އަޅާކިޔުން އަދި ކުލާސްތަކުގެ އަޅާކިޔުން</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <label for="reportClassSelect" class="text-xs font-bold text-blue-900">ކުލާސް:</label>
+          <select id="reportClassSelect" onchange="renderAnalysisSection()" class="px-3 py-2 rounded-xl border border-blue-300 text-sm font-bold bg-blue-50/60"></select>
+          <select id="reportLevelFilter" onchange="renderAnalysisSection()" class="px-3 py-2 rounded-xl border border-blue-300 text-sm bg-white">
+            <option value="ALL">ހުރިހާ ފެންވަރެއް</option>
+            <option value="HIGH">މަތީ ފެންވަރު</option>
+            <option value="MID">މެދު ފެންވަރު</option>
+            <option value="LOW">އިތުރު އެހީ ބޭނުންވާ</option>
+          </select>
+          <input id="reportSearchInput" type="text" oninput="renderAnalysisSection()" placeholder="ދަރިވަރު ހޯއްދަވާ..." class="px-3 py-2 rounded-xl border border-blue-300 text-sm" />
+        </div>
+      </div>
+
+      <!-- (ށ) Class Summary Cards -->
+      <div id="classSummaryCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+
+      <!-- (ނ) Gender & (ރ) Cross-Class Comparison Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">(ނ) ޖިންސްގެ އަޅާކިޔުން</h3>
+              <p class="text-xs text-slate-500">އަންހެން އަދި ފިރިހެން ދަރިވަރުންގެ އެވްރެޖް އިންސައްތަ</p>
+            </div>
+            <button type="button" onclick="copyChartImage('genderComparisonChart', 'ޖިންސްގެ އަޅާކިޔުން ގުރާފު')" class="no-print px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition">
+              ގުރާފު ކޮޕީކުރޭ
+            </button>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="genderComparisonChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">(ރ) ކުލާސްތަކުގެ އަޅާކިޔުން</h3>
+              <p class="text-xs text-slate-500">ޓެސްޓުގައި ބައިވެރިވި ހުރިހާ ކުލާސްތަކުގެ އަޅާކިޔުން</p>
+            </div>
+            <button type="button" onclick="copyChartImage('crossClassComparisonChart', 'ކުލާސްތަކުގެ އަޅާކިޔުން ގުރާފު')" class="no-print px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition">
+              ގުރާފު ކޮޕީކުރޭ
+            </button>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="crossClassComparisonChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- (ހ) Individual Student Diagnostic Table -->
+      <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm space-y-3">
+        <h3 class="text-base font-bold text-slate-900">(ހ) ވަކިވަކި ދަރިވަރުންގެ ޑައިގުނޯސްޓިކް ނަތީޖާ</h3>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-xs sm:text-sm text-right">
+            <thead class="bg-blue-50 text-blue-950 border-b border-blue-200">
+              <tr>
+                <th class="p-2.5">ތ.</th>
+                <th class="p-2.5">އިންޑެކްސް</th>
+                <th class="p-2.5">ނަން</th>
+                <th class="p-2.5">ޖިންސް</th>
+                <th class="p-2.5 text-center">ޖުމުލަ / އިންސައްތަ</th>
+                <th class="p-2.5">އެންމެ ރަނގަޅު ބައިތައް</th>
+                <th class="p-2.5">އިތުރު އެހީ ބޭނުންވާ ބައިތައް</th>
+                <th class="p-2.5">ޖުމުލަ ޙާލަތު</th>
+              </tr>
+            </thead>
+            <tbody id="studentDiagnosticTbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Share Teacher Class Link Modal -->
+  <div id="shareModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 border border-blue-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">މުދައްރިސުންނަށް ކުލާހުގެ ލިންކު ހިއްސާކުރުން</h3>
+        <button type="button" onclick="closeShareModal()" class="text-slate-500 hover:text-slate-800 text-lg font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600">
+        މުދައްރިސަށް ހުއްދަދެވޭ ކުލާސް އިޚުތިޔާރުކުރައްވާ. އެ ލިންކުން ވަންނަ މުދައްރިސަށް ހުއްދަ އޮތް ކުލާސްތަކުގެ ލިސްޓާއި މާކުސް ނޫނީ ބަދަލެއް ނުގެނެވޭނެއެވެ.
+      </p>
+      <div id="shareClassCheckboxes" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-48 overflow-y-auto custom-scroll p-2 bg-blue-50/50 rounded-xl border border-blue-100"></div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">މުދައްރިސުގެ ލިންކު:</label>
+        <div class="flex gap-2">
+          <input id="generatedTeacherLink" type="text" readonly class="flex-1 px-3 py-2 rounded-xl border border-blue-200 bg-slate-50 text-xs" />
+          <button type="button" onclick="copyTeacherLink()" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-700 hover:bg-blue-800 text-white">ކޮޕީކުރޭ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =======================================================================
+    // 1. CONSTANTS, COLORS & RAW STUDENT LIST
+    // =======================================================================
+    const SKILL_KEYS = ['listening', 'viewing', 'reading', 'writing'];
+    const SKILL_META = {
+      listening: { label: 'އަޑުއެހުން', color: '#2563eb' }, // Blue
+      viewing:   { label: 'ބެލުން',     color: '#16a34a' }, // Green
+      reading:   { label: 'ކިޔުން',     color: '#ea580c' }, // Orange
+      writing:   { label: 'ލިޔުން',     color: '#dc2626' }  // Red
+    };
+    const CLASS_LINE_PALETTE = [
+      '#1d4ed8',
+      '#0d9488',
+      '#9333ea',
+      '#d97706',
+      '#be123c'
+    ];
+    const ALLOWED_ROSTER_CLASSES = new Set([
+      '1A', '1B',
+      '2A', '2B',
+      '3A', '3B',
+      '4A', '4B', '4C',
+      '5A', '5B', '5C',
+      '6A', '6B', '6C'
+    ]);
+
+    const RAW_ROSTER_LINES = `1	4143	އައިދު ބިން ސިމާލް	M	1A
+2	4141	އަކިލް އާދަމް މޫސާ	M	1A
+3	4148	އަލާން ޢަލީ ޝަރީފް	M	1A
+4	4178	ޢަލީ ވާއިލް ސަޢުދުﷲ ޢަލީ	M	1A
+5	4171	އަލްޔަން ބިން ޢަބްދުﷲ ސުޖާޢު	M	1A
+7	4156	އިސްމާޢީލް ޝައުން ޝަރީފް	M	1A
+8	4180	މުޙައްމަދު މިޝްއަލް ޝާހިދު	M	1A
+9	4129	މުޙައްމަދު ޔައިލް އަޙްމަދު	M	1A
+10	4158	ނާދު މުޙައްމަދު ނައްސާން	M	1A
+11	4175	ނައުލް ނިޔާޒު ޢަލީ	M	1A
+12	4151	އޮޒިލް ޢަލީ	M	1A
+13	4174	ރިޢާން އަޙްމަދު ރީޙާން	M	1A
+14	4147	ޝުޢައިބް ޙާމިދު	M	1A
+15	4137	ޔަނާހް ޝަފާޙް ޢަބްދުﷲ	M	1A
+16	4066	ޔަޒާން ޔާސިރު މުޙައްމަދު	M	1A
+17	4132	ޔޫނުސް ޙުސައިން	M	1A
+18	4172	އާރާ އަޙްމަދު އިބްރާހީމް	F	1A
+19	4159	ޢާއިޝަތު ޒީން އަފްރާޙް	F	1A
+20	4168	އެލީޝާ އާދަމް ޞާލިޙް	F	1A
+21	4157	އަންޢުމް މުޙައްމަދު	F	1A
+22	4153	އަވްނީ ޔާމީން	F	1A
+23	4183	ފާޠިމަތު ރޫހީ ބިންތު އަޙްމަދު	F	1A
+24	4176	ފާޠިމަތު ޒީޝާ ފުއާދު	F	1A
+25	4155	ހީނާ ބިންތު އަޙްމަދު ޙަމްދޫން	F	1A
+26	4138	މަރްޔަމް މައިޝާ މުޙައްމަދު	F	1A
+27	4166	މާޝާ އަޖުވަދު	F	1A
+28	4161	ޝިޒާ ޙަސަން ރަޝީދު	F	1A
+1	4163	އާކިން ސާނިޔު އަޙްމަދު	M	1B
+2	4146	އަޙްމަދު އަޒިޔަން އަސްލަމް	M	1B
+3	4073	އާކިން އަރީބު މުޙުސިން	M	1B
+4	4140	އަޛީން މުޙައްމަދު ޢަލީމް	M	1B
+5	4150	ދިލެކް ޢަލީ ފަވާޒް	M	1B
+6	4142	އިސްމާޢީލް ޢާއިޝް އިރުޝާދު	M	1B
+7	4173	އިސްމާޢީލް ޝާޔަން ސަޢުދުﷲ	M	1B
+8	4177	އިޒިކް ޢިމާދު	M	1B
+9	4149	މުޙައްމަދު އައިޒިން މޫސާ	M	1B
+10	4164	މުޙައްމަދު ޒައިދާން ޒިޔާދު	M	1B
+11	4130	ނަޒާން އަޙްމަދު ނާހިލް	M	1B
+12	4040	ނިކިޔަލް ޙަސަން ސަމީރު	M	1B
+13	4077	ނޫހް ޢަބްދުﷲ އާޤިލް	M	1B
+14	4167	ރާއިމް ބިން ޙުސައިން ރީޙާން	M	1B
+15	4170	ރާކިން ރަބީޢު ޢަބްދުއްރަޙީމް	M	1B
+17	4366	ޔައިލް މުޙައްމަދު މަޢުޞޫމް	M	1B
+18	4131	ޢާއިޝަތު އަންޖަލް އަރުޝަން	F	1B
+19	4380	އާމިނަތު ކިނާނާ ޙުސައިން	F	1B
+20	4134	ޢައްމާރާ ބިންތު ޙުސައިން	F	1B
+21	4128	ޢަނާޔާ އިބްރާހިމް	F	1B
+22	4165	އަނަމް ޙަސަން ޝާމް	F	1B
+23	4152	އަނިކް އަޒުހަމް ރަޝީދު	F	1B
+24	4162	ލާނާ މުޙައްމަދު ނަޝީދު	F	1B
+25	4145	މީޝާ މާޖިދު މޫސާ	F	1B
+26	4136	މިޝްކާ ޢަބްދުއްރާފިޢު މުޙައްމަދު	F	1B
+27	4367	މިސްކު އާޔަތު މުޙައްމަދު ރާޝިދު	F	1B
+28	4133	ޔާނާ މުޙައްމަދު މުނައްވަރު	F	1B
+29	4160	ޒީވާ އަޙްމަދު ވަޙީދު	F	1B
+1	4084	ޢަބުދުލް އަޙަދު އިބްރާހިމް	M	2A
+2	4048	އަޙްމަދު އަލީން ޙުސައިން	M	2A
+3	4065	އަޙްމަދު ޢަޔާލް ޢަލީ އާދަމް	M	2A
+4	4026	އަރާޝް މޫސާ	M	2A
+5	4043	ޙަމްދު ބިން ޢަބްދުﷲ	M	2A
+6	4076	ޙަސަން ޒާން އަޙްމަދު އިބްރާހިމް	M	2A
+7	4061	އިދްރާކް އިބްރާހިމް އަޙްމަދު	M	2A
+8	4057	މުޙައްމަދު މިޒްޔަލް މުނީޒު	M	2A
+9	4046	މުޙައްމަދު ޔޫސުފް އަޙްމަދު	M	2A
+10	4056	މުޙައްމަދު ޒާހިލް ބިން ޔާމީން	M	2A
+11	4039	ރިވާން ޢަލީ އާދަމް	M	2A
+12	4037	ޝައިލް އަޙްމަދު އިބްރާހީމް	M	2A
+13	4050	ޢުމަރު ބިން ޢަލީ ޝާހު	M	2A
+14	4024	ޔޫޝަޢު ބިން ޢަލީ އާދަމް	M	2A
+15	4058	ޒާން މުޙައްމަދު ފިރާޤު	M	2A
+16	4053	އައިރީން އަޙްމަދު	F	2A
+17	4025	ޢައިޝާ ޢައިނީ ފަޔާޟް	F	2A
+18	4079	އާނިޔަތު އަނަމް އާޡިފް	F	2A
+19	4068	ދީނާ އަޙްމަދު ޙަސަން	F	2A
+20	4078	ޙައްވާ ތުޤާތު ޙަމްދޫނު އިބްރާހީމް	F	2A
+21	4030	މައިރާ ޢަލީ ރަޝީދު	F	2A
+22	4063	މިޝަލް މޫސާ ޢިމްރާން	F	2A
+23	4075	ނީލް ނަވާޒް	F	2A
+24	4072	ސާރާ ބިންތު ސަނީމް ބިން އަޙްމަދު	F	2A
+25	4081	ޝާޔާން ސުހޭލް މުޙައްމަދު	F	2A
+26	3972	ޔޫލީ އަފްޒަލް ހުސައިން	F	2A
+1	3955	އާކިން އަޝްރަފް ޢަބްދުﷲ	M	2B
+2	4289	ޢަބްދުﷲ ބިން ޢަބްދުލްޤާދިރު	M	2B
+3	4029	އަޙްމަދު އައިސަރު އަމްޖަދު	M	2B
+4	4038	އަޙްމަދު މިޛްޢާން މުޙައްމަދު	M	2B
+5	4080	އަނާލް ޢަލީ	M	2B
+6	4036	ޢަރްޝް ޢާޞިފް މޫސާ	M	2B
+7	4041	އަޝްއަލް އާއިން ޢަލީ އިމާދު	M	2B
+8	4045	އަޛްހާން ޒާހިރު ޢަބްދުލްރަޝީދު	M	2B
+9	4179	ހައިމް ޙައްމާދު	M	2B
+10	4059	ޢިޔާން އިބްރާހިމް ޝިފާޒް	M	2B
+11	4042	ޔައިލް ބިން މުޙައްމަދު  އަޤީލް	M	2B
+12	4054	ޔަޢުޤޫބު ޙާމިދު	M	2B
+13	4067	ޔޫސުފް ޔާމީން އަޙްމަދު	M	2B
+14	4064	ޒާކީ ޙުސައިން މުޙައްމަދު	M	2B
+15	4052	ޒިވިޔަން ޒަލަފް އާދަމް	M	2B
+16	4071	ޢާއިޝާ އައިލިޝް ބިންތު މުޙައްމަދު ފައިޟަލް	F	2B
+17	4034	ޢައިޝަތު ޢީޝާ ބިންތު މުޙައްމަދު	F	2B
+18	4074	ޢާއިޝަތު ޝާޔަން މުޙައްމަދު	F	2B
+19	4454	އާމިނަތު ރީޝް ޢަބްދުލްރައޫފް	F	2B
+20	4035	އިރަމް ޙުސައިން ސަޢީދު	F	2B
+21	4033	ފާޠިމަތު ޢީން	F	2B
+22	4083	ލިލިއަން މަޢޫޒު	F	2B
+23	4060	މާޝަލް ކައިލީ އަޙްމަދު	F	2B
+24	4049	މީޝާ މުޙައްމަދު	F	2B
+25	4082	ޔޫލީން ރަމީޒް	F	2B
+26	4031	ޔުޢީން މުޙައްމަދު ޔޫނުސް	F	2B
+1	3964	އާހިލް އާދަމް	M	3A
+2	3959	އާރިޒް ބިން ޝިފާޒް	M	3A
+3	3957	ޢަބްދުއްރަޙްމާން ބިން އަޙްމަދު ޢަބްދުއްސަމަދު	M	3A
+4	3922	އަޙްމަދު އަޛާން ބިން މުޙައްމަދު	M	3A
+5	3940	އަޙްމަދު ރަވާން ޙުސައިން	M	3A
+6	3949	އަލޫކް ޙަސަން މުންޛިރު	M	3A
+7	3976	އަލްޔަން އަކްރަމް	M	3A
+8	3921	އައްޔޫބް އަޙްމަދު	M	3A
+9	3983	އަޒްޔާން ބިން ޞަބާޙް	M	3A
+10	3978	ފާސިލް އަޙްމަދު ނަސީމު	M	3A
+11	3934	އިބްރާހިމް ނަޒާލް މުޙައްމަދު ނިޝާން	M	3A
+12	3969	އިބްރާހީމް ޔައީޝް ބިން މުޙައްމަދު	M	3A
+13	3986	އިޒްޔަން އަޙްމަދު ނިޡާމް މުޙައްމަދު	M	3A
+14	3970	މުޙައްމަދު އިލާން ނަޝީދު މޫސާ	M	3A
+15	3968	ޔޫކް ޢަލީ ނިފާޟް	M	3A
+16	3936	ޢާއިޝަތު އާޔާ އަޙްމަދު	F	3A
+17	3988	ޢާއިޝަތު އިޝްވާ މޫސާ	F	3A
+18	3927	ޢާއިޝަތު ޒާނާ ބިންތު ޢިމާދު	F	3A
+19	3924	އާމިނަތު އައިނީ މުޙައްމަދު	F	3A
+20	3985	އާމިނަތު އަނާލް އަޙްމަދު	F	3A
+21	3938	ޙަލީމަތު އުލްވާ ފަޒީން	F	3A
+22	4379	މަރްޔަމް ކައިލީން ޙުސައިން	F	3A
+23	3935	މަރްޔަމް ލުހްޔާ ޢަބްދުﷲ	F	3A
+24	3990	މަރްޔަމް މައިރާ އިޔާޒް	F	3A
+25	3963	ނައިރާ ޒާހިރު	F	3A
+26	3952	ރާއިޢާ ޢަލީ އަންވަރު	F	3A
+27	3920	ސާރާ ބިންތު ޢަލީ	F	3A
+28	3943	ޔަލާ މުޙައްމަދު ޝިފާއު	F	3A
+29	3919	ޒީވާ އަޙްމަދު	F	3A
+30	3958	ޒިވާ މުޙައްމަދު ފަހުދު	F	3A
+31	4384	ސާރާާ ބިންތު މުޙައްމަދު ޙުސައިން	F	3A
+2	3926	ޝާޔަލް ސިނާޒު މުޙައްމަދު	M	3B
+3	3947	މުޙައްމަދު ޢާލިން އިބްރާހީމް	M	3B
+4	3946	ޖައިޝް އަޙްމަދު ޖައިލަމް އިބްރާހީމް	M	3B
+5	3961	އިބްރާހީމް ނައުލް މުޙައްމަދު	M	3B
+6	3930	ޙުސައިން އަލްވީން އަޝްރަފް	M	3B
+7	3923	ޢާޒިލް މުޙައްމަދު ޢާޡިމް	M	3B
+8	3981	އަޒީން އަޙްމަދު އިބްރާހީމް	M	3B
+9	3939	އަލްޔަން އަޙްމަދު ނާފިޛު	M	3B
+10	3941	އަލޫފް އަޙްމަދު	M	3B
+11	4088	ޢަލީ ނިފާލް ބިން ނިޒާރު	M	3B
+12	3977	އަކިޔަލް ޙުސައިން ފަޞީހު	M	3B
+13	3984	އަޙްމަދު ޒަވީ	M	3B
+14	3925	އަހްމަދު ކިޔާން ޙަސަން ޒަކީ	M	3B
+15	3973	އަޙްމަދު އިޒްކާން ޢަބްދުﷲ	M	3B
+16	3937	އަޙްމަދު ޢާކިފް ޢަބްދުއްސަމީޢު	M	3B
+17	3932	ޢަބްދުﷲ އަރަޝް ބިން ޢަލީ ނާޝިދު	M	3B
+18	3944	ޒައިނީ ބިންތު އަޙްމަދު ޢަބްދުﷲ	F	3B
+19	3989	ޔަޝާ ބިންތު ޝިރާޖް	F	3B
+20	3951	ޔާނާ މަޢުރޫފް	F	3B
+21	3954	ޔަލްވީ ބިންތް ޔާސިރު	F	3B
+22	4122	ޝަނުމް ޝަމާޙް	F	3B
+23	3948	ފާޠިމަތު އައިރާ އަޙްމަދު	F	3B
+24	3942	އީޝާ ބިންތު ހާމިދު	F	3B
+25	3931	އަރީން އަޙްމަދު ޢިމާޒު	F	3B
+26	3971	އާރާ ބިންތު މުޙައްމދު ރިޝްފާން	F	3B
+27	3950	އާމިނަތު ސުހުމާ ޢަބްދުއްރައޫފު	F	3B
+28	3960	އާމިނަތު އިހްދާ މުޙައްމަދު	F	3B
+29	3962	ޢާއިޝަތު ޒެލީން މުޙައްމަދު	F	3B
+30	3933	އާޔާ ބިންތު ޢަލީ ވަޙީދު	F	3B
+31	4387	ސާރާ އާދަމް ރިޔާޟް	F	3B
+1	3866	އާރިން އިސްމާޢީލް ރަޝީދު	M	4A
+2	3810	އަޙްމަދު އާޔަން ޢަލީ	M	4A
+3	4021	އަލްޔާން ޒައުލް ޙަމްދޫން	M	4A
+4	3876	އަޒްހާން ބިން ޙާމިދު މޫސާ	M	4A
+5	3835	ޙުސައިން ކިޔާން ބިން ސިނާން	M	4A
+6	3820	އިބްރާހިމް އައްވަލް އަޙްމަދު	M	4A
+7	3843	އިބްރާހިމް ޢިކާން ޙުސައިން	M	4A
+8	3831	ލަހިން މުޙައްމަދު ރަޝީދު	M	4A
+9	3873	ލައިޒަލް އަލޫކް ސަޢުދޫން	M	4A
+10	3871	މަލީކް ބިން ޢަލީ ނިޔާޒް	M	4A
+11	3861	މުޙައްމަދު އިވާޒުﷲ އިބްރާހިމް	M	4A
+12	3867	ޝައިލް ޙަސަން ސަމީރު	M	4A
+13	3832	ޔައިލް އަޙްމަދު ޢަބްދުﷲ	M	4A
+14	3865	ޔަލާން ބިން މުޙައްމަދު ނިމާލް	M	4A
+15	3860	އައިރާ ބިންތި މަމްދޫޙް	F	4A
+16	3828	ޢާއިޝާ ހާޝިމް މުޙައްމަދު	F	4A
+17	3859	ޢާއިޝަތު ޝާޔާ ޙުސައިން	F	4A
+18	4022	އާމިނަތު އަލްޔާ ބިންތު ޝިފާޒް	F	4A
+19	3856	އީޝަލް ޢަލީ ޢިމާދު	F	4A
+20	3877	ހުޝާ މޫސާ	F	4A
+21	3822	މަރްޔަމް ޒީޝާ އާދަމް	F	4A
+22	3851	ނަޒާޙަތު މިޝްކާ މުޙައްމަދު ޖަޢުފަރު	F	4A
+1	4376	ޢަބްދުﷲ އަލްޔާން	M	4B
+2	3879	އަޙްމަދު ރުކާން ޢަބްދުﷲ ޝަފީޤު	M	4B
+3	3824	އަޙްމަދު ޒާހިލް ޒާހިދު	M	4B
+4	3826	އާކިން ބިން މުޙައްމަދު ރިޝްފާން	M	4B
+5	3829	އަލްޔަން މުޙައްމަދު ސަމީރު	M	4B
+6	3847	ޢަމްރު ބުން މޫސާ	M	4B
+7	3864	ދާނިޔަލް އަޙްމަދު ޙަސަން	M	4B
+8	3830	ޢިޔާން ބިން ޢާރިފް	M	4B
+9	3811	މަޢީޝް މުޙައްމަދު	M	4B
+10	3827	މުޙައްމަދު ޝިޔާލް އަޙްމަދު ޝަބީން	M	4B
+11	3825	މުޙައްމަދު ޔަޒަން އިސްމާޢީލް	M	4B
+12	4212	މުޙައްމަދު ޒައުލް އާދަމް	M	4B
+13	3858	ނޫހު ބިން ޢަލީ	M	4B
+14	4219	ޒައިން ބިން ޢަބްދުއްޝަހީދު	M	4B
+15	3812	އައިނީ ބިންތި އަކްރަމް	F	4B
+16	3838	އާއިޝަތު އަލްސާ އާތިފު	F	4B
+17	3875	އާމިނަތު އިލައިޝާ	F	4B
+18	3846	ޢަމްރާ ބިންތު މޫސާ	F	4B
+19	4375	އައިރާ ބިންތު އަޙްމަދު ޙުސައިން	F	4B
+20	3815	މަލައިކާ ބިންތު ޙުސައިން	F	4B
+21	3842	މަރްޔަމް ލުބާ މުޙައްމަދު	F	4B
+22	3869	ނުމާ އަޙްމަދު ނަސީމު	F	4B
+23	3848	ޔަލާ ޔާސިރު މުޙައްމަދު	F	4B
+1	4373	ޢަބްދުﷲ މާހިލް ޙަސަން	M	4C
+2	3874	އަހްމަދު އަލްޔަން މުޙައްމަދު ރައްޒާން	M	4C
+3	3862	އަޙްމަދު މުޙައްމދު ޝަރީފް	M	4C
+4	3854	ޢަލީ އަޙްޔާން މުޙައްމަދު	M	4C
+5	3839	އަލޫކް ސާނިޔު އަޙްމަދު	M	4C
+6	3853	ޙަސަން ޢަޔާން މުޙައްމަދު	M	4C
+7	3823	އިސްމާޢިލް މިޝްޢަލް އަޙްމަދު ޒާހިރު	M	4C
+8	3849	އިޛްޢާން ޒާހިރު ޢަބްދުއްރަޝީދު	M	4C
+9	3814	އިޒްޔާން ބިން ޢަބްދުﷲ	M	4C
+10	3833	މުޙައްމަދު އަލްވިން ޢަބްދުއްޞަމަދު އާދަމް	M	4C
+11	3836	މުޙައްމަދު ނާފިލް ޢަލީ	M	4C
+12	3857	ޔަޝަލް ބިން ޢަބްދުލް މުހައިމިން	M	4C
+13	3841	ޔޫޢާން ޢާތިކް ބިން އާދަމް	M	4C
+14	4091	ޒަލަފް ބިން އިބްރާހީމް ސަނީމް	M	4C
+15	3837	އައިލީން ބިންތު ޢަލީ ސިރާޖް	F	4C
+16	4184	ޢާއިޝަތު ރަޙާ ބިންތު އަޙްމަދު	F	4C
+17	3821	ޢަޔާނީ އަޙްމަދު ޢާމިރު	F	4C
+18	3868	ޢީން ބިންތު ޢަބްދުއްރައޫފު އާދަމް	F	4C
+19	3840	މަލަކް މިޝާ ޝާހިދު	F	4C
+20	3850	މަރްޔަމް މީޝާ ބިންތު ޙަސަން ޝަކީލް	F	4C
+21	3863	ރިޝާ ޙުސައިން ޙަސަން	F	4C
+22	3813	ޝާޔާ އިބްރާހިމް	F	4C
+23	4455	ސައިފަން ބިން މުޙައްމަދު  ޞަބާޙް	M	4C
+1	3697	ޢަބްދުﷲ ޝައިމް ސަޢުދުﷲ	M	5A
+2	3782	އަޙްމަދު ޔުމާން މުޙައްމަދު އާދަމް	M	5A
+3	3665	އަޙްމަދު ޒަލަފް ޒުހައިރު	M	5A
+4	3709	އައިޒަން ބިން ޞަބާޙް	M	5A
+5	3653	ޢަލީ އަފާޒު މުޙައްމަދު	M	5A
+6	3793	ޢާލިމް ޢަލީ ޝަރީފް	M	5A
+7	3685	އަލްޔަސައު ބިން ޢަބްދުލް މުހައިމިން	M	5A
+8	3774	އަލްޔަސަޢް ބިން ޙަސަން ޙުސައިން	M	5A
+9	3656	މާހިން ބިން މުޙައްމަދު ހުސައިން	M	5A
+10	3662	މުހައްމަދު އިފްހާމް އާދަމް	M	5A
+11	3705	މުޙައްމަދު އިޒާން އަޒުހަރު	M	5A
+12	3775	ޔޫސުފް އަޛްހާން އަޙްމަދު ސިފާން	M	5A
+13	3799	ޢައިނީ ބިންތި ޢަލީ	F	5A
+14	3789	ޢާއިޝަތު ރީމް ބިންތް ޙުސައިން ސާމިރު	F	5A
+15	3664	ޢާއިޝަތު ޝިމްރާ ޝިފާއު	F	5A
+16	3695	ޢާއިޝަތު ޒީޝާ އިބްރާހީމް މުނީރު	F	5A
+17	3654	ފާޠިމަތު ޒީކް އަޙްމަދު	F	5A
+18	3657	ހިންދު ޙަމީދު	F	5A
+19	3801	މަރްޔަމް ޝިނާ ރަމީޒު	F	5A
+20	3663	މަރްޔަމް މަލްސާ ބިންތި އަޙްމަދު ރަޝީދު	F	5A
+21	3652	މަރްޔަމް ޒީޝާ އަޙްމަދު	F	5A
+22	4101	ނައިލާ ފާތިމާ ސެމީރު	F	5A
+23	3689	ނޫރާ ބިންތި ޙަސަން ވަލީދު	F	5A
+24	3680	ޔަޝްމް ބިންތް މުޙައްމަދު ޢަޤީލް	F	5A
+25	3672	ޒީޝާން ޢަލީ އިބްރާހީމް	F	5A
+1	3658	އަހްމަދު އިފްހާމް އިބްރާހިމް	M	5B
+2	3686	އަޙްމަދު ޒީޝާން މޫސާ	M	5B
+3	3778	އައިދު ބިން އިބްރާހިމް ފަޒީން	M	5B
+4	3792	ޙުސައިން ޒަވުލް ޒާހިރު	M	5B
+5	3679	އިބްރާހީމް ނާޝިދު	M	5B
+6	3668	މުހައްމަދު އަފާޒް ޢަބްދުﷲ	M	5B
+7	3666	މުޙައްމަދު ޙާއިސް ޙުސައިން	M	5B
+8	3781	މުޙައްމަދު ޒިޔާން ބިން އަޙްމަދު އާސިމް	M	5B
+9	3682	ރުޖުޢާން ޢަލީ އިބްރާހީމް	M	5B
+10	3671	ސާއިޙް ޙުސައިން ޝާހިދު	M	5B
+11	3677	ޝަބަޒް މުޙައްމަދު	M	5B
+12	3787	ޔޫސުފް އައިލާން އަމީނު	M	5B
+13	3704	ޢާޢިޝަތު ރީމް ޢަބްދުﷲ	F	5B
+14	3676	އަލްމާސް ޒައިދުﷲ އަޙުމަދު	F	5B
+15	3701	އާމިނަތު ޢައިން އިބްރާހީމް	F	5B
+16	3700	އާމިނަތު ޢައިނީ ޢަހްމަދު ނަސީމް	F	5B
+17	3675	އާމިނަތު ތާޢަތު ޙަމްދޫނު އިބްރާހީމް	F	5B
+18	3698	އަނާޔާ ޢަލީ	F	5B
+19	4408	މަރްޔަމް ޝާއިނާ މުހައްމަދު ނިޒާރު	F	5B
+20	3710	ނައިރާ ޢަބްދުލްވާޙިދު	F	5B
+21	3780	ސަވާ މުޙައްމަދު ވަޙީދު	F	5B
+22	3659	ޝައުރާ ބިންތު ޙުސައިން	F	5B
+24	3670	ޔާނާ އިބްރާހީމް	F	5B
+25	3790	ޔަޝާ ބިންތި ޔާޞިފް މުޙައްމަދު	F	5B
+26	3684	ޔޫލީން ޢަރީބް	F	5B
+1	3696	އަބާން އަޙްމަދު ސަޢިދު	M	5C
+2	3691	އަޙްމަދު އަޛާން އަޙްސަން	M	5C
+3	3796	އަޙްމަދު އަޛީން އިޒްހާމް	M	5C
+4	3891	ބިލާލް ބިން އިބްރާހިމް މުޢާޛު	M	5C
+5	3779	އީތަން ސަޢުދުﷲ ރަޝީދު	M	5C
+6	3674	ޢިސްމާޢީލް އާހިލް އަހްމަދު	M	5C
+7	3794	ކަލަޖް ބިން ނާޘިމް	M	5C
+8	3776	މުޙައްމަދު ޢިލަން ފަތުޙުﷲ އަޙްމަދު	M	5C
+10	3690	މުޙައްމަދު ޒަލަފް ބިން ޢިމާދު	M	5C
+11	3707	މުޢާން ބިން މުޙައްމަދު	M	5C
+12	3688	ޔޫސުފް ޝަދަފް	M	5C
+13	3702	ޒަލަފް ބިން ޢަލީ ސުޒެއިން	M	5C
+14	3694	އައިކާ އިބްރާހިމް ޢަބްދުﷲ	F	5C
+15	3699	ޢާއިޝަތު އައިރީން ބިންތި މުޙައްމަދު	F	5C
+16	3667	ޢާއިޝަތު ޢަޒާ އިޒްހާމް	F	5C
+17	3917	ޢާއިޝަތު ޢިޝާ ނަޝީދު މޫސާ	F	5C
+18	3655	ޢާއިޝަތު ލިވާން	F	5C
+19	3669	އައިރާ ޙުސައިން ރިޔާޟް	F	5C
+20	3673	ބަޝާރާ މުޙައްމަދު ސަމީރު	F	5C
+21	3692	ނައުރީން ނަވާޒް	F	5C
+22	3660	އިޒްކާ ޒީކް	F	5C
+23	3803	ނަޝްވާ ބިންތް ނަދީމް	F	5C
+24	3777	ނިހާ ބިންތު އަޙްމަދު ނާހިލް	F	5C
+25	3708	ޝާޔަލް ސަޢުދުﷲ	F	5C
+26	3795	ޔަލްވީ ޙުސައިން ރިޔާޟް	F	5C
+27	4410	ޝިޔާ ބިންތި އާދަމް ޝާހް	F	5C
+1	3596	އަޙްޒަމް މުޙައްމަދު ޙަސަން	M	6A
+2	3554	ޒަކްވާން ޙުސައިން	M	6A
+3	3551	ޢާޔަން ބިން ރިޟްވާން	M	6A
+4	3581	އަބްދުލް މާލިކް	M	6A
+5	3550	ޢަބްދުﷲ ޢާކިފް މޫސާ	M	6A
+6	3533	ޢާތިކް ޢަބްދުﷲ ޢަލީ	M	6A
+7	3583	އަފާޒް އަޙްމަދު ވަޖީހް	M	6A
+8	3588	އަޙްމަދު އަޒީމް ބިން މުޙައްމަދު	M	6A
+9	3543	އަޙްމަދު އިޒްކާން ބިން ޢަލީ ނާޝިދު	M	6A
+10	3591	ޔޫސުފް ޔޫޢާން އަފްޟަލް	M	6A
+11	3584	އައިރާ ޢިމާދު	F	6A
+12	3528	ޢާއިޝަތު ޢައިނީ ބިންތު އިބްރާހިމް	F	6A
+13	3538	ޢާއިޝަތު އަނާރާ ޙަލީމް	F	6A
+14	4407	އާއިޝަތު ޝާހިޔާ މުޙައްމަދު ނިޒާރު	F	6A
+15	3552	ޢާއިޝަތު ޔުމްނު ބިންތް ޙުސައިން	F	6A
+16	3767	ފާޠިމަތު ރީން އަޙްމަދު	F	6A
+17	3565	ޢާއިޝަތު އާޔާ މުޙައްމަދު	F	6A
+18	3563	މަރްޔަމް އީޝާލް	F	6A
+19	4290	ޢަމަތުއްރަޙްމާން ބިންތި ޢަބްދުލްޤާދިރު	F	6A
+20	3530	އާމިނަތު އީޝަލް މުޙައްމަދު ވަޙީދު	F	6A
+21	3440	ޢިޒްވާ އަޖުވަދު	F	6A
+22	3537	ޔޫލިން ޢަލީ ނިފާޟް	F	6A
+23	3535	ޒޯޔާ އީޝާލް ބިންތު އާދަމް	F	6A
+1	3592	އަޙްމަދު ޒައިން ނިޡާމް	M	6B
+2	3576	ޙުސައިން ޔޫޢާން މުޙައްދު	M	6B
+3	3545	މުޙައްމަދު އަޝާލް އަޙްމަދު އިބްރާހިމް	M	6B
+4	3587	ޔޫސުފް ބިން ޔާޞިފް މުޙައްމަދު	M	6B
+5	4386	ޔޫސުފް ނައިކް ނޫސާން	M	6B
+6	3967	ޢާލިމް އާދަމް	M	6B
+7	3574	ޢަބްދުﷲ މިޝްޢަލް	M	6B
+8	3567	ޙުސައިން އަޒްހާން	M	6B
+9	3589	ކައިލް ޢަބްދުލްޤާދިރު	M	6B
+10	4018	ނަހޫކް އަޙްމަދު	M	6B
+11	3544	ޔޫނުސް އިޔާން އިބްރާހިމް	M	6B
+12	3527	އާޝާ ބިންތް ޢަބްދުﷲ ސުޖާޢު	F	6B
+13	3570	ޢާއިޝަތު ޒީޝާ މުޙައްމަދު ފަޔާޟް	F	6B
+14	3566	މަރްޔަމް ދުޖޫން ޢަލީ	F	6B
+15	3555	އައިލިން ޢަލީ ރިޔާޟް	F	6B
+16	3553	އާމިނަތު އަޒްކާ އަޒުހަރު	F	6B
+17	3571	ފާތިމަތު މިސްކު ޙުސައިން	F	6B
+18	3561	ލައިބާ ބިންތު ޢަބްދުލްވައްހާބް	F	6B
+19	3532	މަރްޔަމް ޔުނާލް އަޙްމަދު	F	6B
+20	3885	އާމިނަތު ޢަފާފް ޙުސައިން	F	6B
+21	3524	އާމިނަތު ޒައިޝާ ޙުސައިން ޒަކީ	F	6B
+22	3992	މަރްޔަމް އަޔާނީ އާދަމް	F	6B
+23	3536	މަރްޔަމް ލަމްސާ	F	6B
+24	3749	ޒީޝާން އަޙްމަދު ވަޙީދު	F	6B
+1	3526	ޢާލް ބިން ޙަސަން ޙުސައިން	M	6C
+2	3590	އަޙްމަދު އަޙްޒަމް ޖަމްޝީދު	M	6C
+3	3595	އަޙްޒަމް އަޙްމަދު ޢަބްދުއްލަޠީފު	M	6C
+4	3548	އަކްމަލް ބިން އަޙްމަދު	M	6C
+5	3573	އަލޫފް ޢަލީ ޝަރީފް	M	6C
+6	3569	ޢަލްޔަން އަޙްމަދު ނިޘާމް	M	6C
+7	3593	ލުޤްމާން މޫސާ ޢަބްދުﷲ	M	6C
+8	3529	މުޙައްމަދު ޢާއިން	M	6C
+9	3559	ޔޫސުފް ޒައިން	M	6C
+10	3582	ޔޫސުފް އައިކު އާދަމް ވަޙީދު	M	6C
+12	3568	ޢާއިޝަތު އާރާ އިސްމާޢީލް ރަޝީދު	F	6C
+13	3549	އާމިނަތު ސަޖުވާ އަޙްމަދު	F	6C
+15	3525	ޙަލީމަތު އީނާލް އިސްމާޢީލް	F	6C
+16	3547	ލުޔޫން މުޙައްމަދު ނަޝީދު	F	6C
+17	3539	މަރްޔަމް މަޢުވާ ނަސީމު	F	6C
+18	3531	މަރްޔަމް ނިޙްލާ އަޙްމަދު	F	6C
+19	3556	މަރްޔަމް ޝިނާ ޙަސަން ރަޝީދު	F	6C
+20	3608	ނަބާ ޝަފާހު ޢަބްދުﷲ	F	6C
+21	3562	ރުޤިއްޔަތު ޒީވާ ޒާހިރު ޙަސަން	F	6C
+22	3546	ރުޤިއްޔަތު ރިދާ އަޙްމަދު ޢަބްދުއްޞަމަދު	F	6C
+23	3578	ޝަފާޢަތު ސަނަމް ޙުސައިން ރަޝީދު	F	6C
+24	3586	ޝަފްޤާ ބިންތު މުޙައްމަދު	F	6C
+1	3339	ޢާލް ޢާޘިމް ޢަބްދުލްވާހިދު	M	8A
+2	3334	ޢަބްދުﷲ ޝަހުމް	M	8A
+3	3345	އަޙްމަދު އިޒާން އިސްމާޢީލް	M	8A
+4	3356	އަނީން މުޙައްމަދު އަމީން	M	8A
+5	3324	އަޒްހާން އިބްރާހިމް ރަޝީދު	M	8A
+7	3322	ޙަސަން އަނާލް	M	8A
+8	3310	ޙަސަން ނިޢާމު ނަޢީމު	M	8A
+9	3337	އިސްމާޢީލް އަޒްޔަދު ބިން އަޖްވަދު	M	8A
+10	3313	މުޙައްމަދު އަބާން ޢަބްދުﷲ	M	8A
+11	3308	މުޙައްމަދު ނައުޙާން އަޙްމަދު	M	8A
+12	4119	ޝިމްރާން ޝަމާޙް	M	8A
+13	3347	ޔޫސުފް އަޔާން ރަމީޒް	M	8A
+14	3346	ޒައިން މުޙައްމަދު	M	8A
+15	3350	ޛުލްކިފްލި ޒިލާލް ބިން ޢަބްދުލް ވާޙިދު	M	8A
+16	3340	އާޔާ ޢާޘިމް ޢަބްދުލްވާޙިދު	F	8A
+17	3352	ޢާއިޝަތު އީނާޝް ނަޢުފަލް އިބްރާހިމް	F	8A
+18	3809	ޢާއިޝަތު އީޝަލް ބިންތު މުޙައްމަދު ފައިޞަލް	F	8A
+19	3359	ޢާއިޝަތު ނަޒުހާ ފައިސަލް	F	8A
+20	3321	ޢާއިޝަތު ރުވައިޝާ އަޙްމަދު	F	8A
+21	3332	ޢާއިޝަތު ޒީކް ޙުސައިން	F	8A
+22	3756	އާމިނަތު އައިޒާ ބިންތި އައިމަން	F	8A
+24	3342	އާމިނަތު މަލާކް މުޙައްމަދު	F	8A
+25	3341	އާމިނަތު ރަޝްމާ އާދަމް	F	8A
+26	3317	އީނާލް ވަޙީދު	F	8A
+27	3306	ފާޠިމަތު ޝައްމާ	F	8A
+28	3326	މަރްޔަމް އިމްޝާ	F	8A
+29	3330	މަރްޔަމް ރިކްޒާ މުޙައްމަދު	F	8A
+30	3325	ޔޫލީ ޔާސިރު	F	8A
+1	3353	އަޙްމަދު މާޔިޒް ޢިޔާޒް	M	8B
+2	3336	އަޙްލަމް އަޙްޔާން އަޙްމަދު	M	8B
+3	3335	އަހްޒަން އަޒާން އަޙްމަދު	M	8B
+4	3331	ޢަލީ އަޒުހަރު	M	8B
+5	3305	ޢަލީ ސަމީޙް	M	8B
+6	3318	އަޒިއަން އަޙްމަދު	M	8B
+7	4301	ޙަމްދު  ޢަބްދުލްޢަލިއްޔު މުޙައްމަދު	M	8B
+8	3344	ހަސަން ޝަހުދު	M	8B
+9	3315	ޙަސަން ޔޫޢާން އަޙްމަދު	M	8B
+10	3343	ޙުސައިން ސާއިދު	M	8B
+11	3327	ލަސަން މުޙައްމަދު ރަޝީދު	M	8B
+12	3410	މުޙައްމަދު އަކްމަލް ބިން ޢަލީ	M	8B
+13	3314	މުޙައްމަދު އައްޔާޝް ޢަލީ މާހިރު	M	8B
+14	3351	މުޙައްމަދު އިޒްކާން ނިޘާމް	M	8B
+15	3320	މުޙައްމަދު ޠާލިބް އަޙްމަދު ޢަބްދުއްސަމަދު	M	8B
+16	3300	ޢާއިޝަތު ލޫނާ ޙުސައިން ވަޙީދު	F	8B
+17	3319	އާއިޝާތު ރީޝަމް ރަޝީދު	F	8B
+18	4211	ޢާއިޝަތު ޒާޔާ އާދަމް	F	8B
+19	3311	އާމިނަތު ލީޝް	F	8B
+20	3996	ފާޠިމަތު މިޝްޔާ	F	8B
+21	3355	ޙާތިމަތު ހައިމާ	F	8B
+22	3323	ހިފްޒާ ބިންތު ޙުސައިން	F	8B
+23	3307	މަރްޔަމް ދާނިޔާ މުޙައްމަދު	F	8B
+24	3302	މަރްޔަމް ޢީޝާ ޢަބްދުލްޢަލީމް ޙަސަން	F	8B
+25	3577	މަރްޔަމް މަލަކާ މުޙައްމަދު	F	8B
+26	3304	މަރްޔަމް މީޝަން މޫސާ	F	8B
+27	3328	މަރްޔަމް މިދްޙާ ހާޝިމް މުޙައްމަދު	F	8B
+28	3333	ނަޒާހާ ބިންތި ޢިމްރާން	F	8B
+29	3755	ނީމް ބިންތި މުހައްމަދު ނިމާލް	F	8B
+30	3892	ޔޫލީ ބިންތު މުޙައްމަދު ޝިފާއު	F	8B
+1	4291	ޢަބްދުއްރަޙްމާން ބިން ޢަބްދުލްޤާދިރު	M	9A
+2	3215	އަޙްމަދު އަޙްޔަލް މުޙައްމަދު	M	9A
+3	3247	އަޙްމަދު އަޝްހަމް މުޙައްމަދު	M	9A
+4	3153	އަޙްމަދު އިޒާން ޢަބްދުﷲ	M	9A
+5	3468	އަޙްމަދު ޒައިން ފަޔާޟް	M	9A
+6	3129	ޙަސަން އަކްމަލް ޝާކިރު	M	9A
+7	3076	ޙުސައިން ލައިސާން މުޙައްމަދު ޢާޞިފް	M	9A
+8	3147	ޙުސައިން ޝިޒާން	M	9A
+9	3162	އިސްމާޢީލް އިޔާން ބިން އިބްރާހީމް	M	9A
+10	3723	މީޝަލް މުޙައްމަދު އިޙްވާން	M	9A
+11	3217	މުޙައްމަދު އަކްޘަމް އަޙްމަދު	M	9A
+12	3085	މުޙައްމަދު ރަފުހާން އިބްރާހީމް ރަޝީދު	M	9A
+13	3150	މުޙައްމަދު ޔަމާން މަންޞޫރު	M	9A
+14	3226	ނަހްޒާން ޒާހިރު	M	9A
+15	3159	ޢާއިޝަތު އޭޝްވިން އިރުޝާދު	F	9A
+16	3372	ޢާއިޝަތު ދާނާ ޢަލީ	F	9A
+17	3250	ޢާއިޝަތު ޝިފާ މުޙައްމަދު ސާދިޤު	F	9A
+18	3252	ޢަލީނާ އަންޖަލް ޙަމްދޫން	F	9A
+19	3190	މަރްޔަމް ޛީޝާން އަޙްމަދު އިބްރާހީމް	F	9A
+20	4372	މަރްްޔަމް ޔަނާލް ޙަސަން	F	9A
+21	3117	ނީލާ މުޙައްމަދު އާދަމް	F	9A
+1	3133	އާޔަން ހުސައިން ރިޔާޟް	M	9B
+2	3202	ޙަސަން ޝައިން	M	9B
+3	3084	ޙަސަން ވިޞާލް އަޙްމަދު	M	9B
+4	3099	ޙުސައިން ޝާއިން ޝަރީފު	M	9B
+5	3082	އިބްރާހީމް އަޔުޝް އަޝްރަފު	M	9B
+6	3087	އިބްރާހީމް ނަބާޙް	M	9B
+8	3233	މުޙައްމަދު ޢަޠާއު ޢަދުނާން މުޙައްމަދު	M	9B
+9	4368	މުޙައްމަދު ކައިލް އަޙްމަދު އަރްޝަދު	M	9B
+10	3187	އާމިނަތު އަޝްފާ	F	9B
+11	3140	އާމިނަތު ނައިހާ ޢަލީ	F	9B
+12	3754	އާމިނަތު ރީޝް އަޙްމަދު ޝުކުރީ	F	9B
+13	3610	އީނާލް އަޙްމަދު އަސްލަމް	F	9B
+14	3604	ފާޠިމަތު ލައިޝާ ބިންތި މުޙައްމަދު	F	9B
+15	3245	ޖައިޝާ މުޙައްމަދު ޙަމީދު ޢަލީ	F	9B
+16	3132	މާރިޔަތު ޝާލިނީ އަހްމަދު	F	9B
+17	3165	މަރްޔަމް މިޝްކާ މުޙައްމަދު	F	9B
+18	3173	މަރްޔަމް ސާޔާ	F	9B
+19	3142	ޒައިނާ ބިންތު މުޙައްމަދު	F	9B
+5	3216	މުޙައްމަދު ޢަލްޔާން އަޙްމަދު	M	9B
+1	3241	ޢަބްދުﷲ  އައިކް ބިން ޢިމާދު	M	9C
+2	3136	އަހްމަދު މާޒިން މުޙައްމަދު	M	9C
+3	3213	އަޙްމަދު ސާލިމް އާދަމް ސަޢީދު	M	9C
+4	3751	އަޚްޔަރު އައްފާން އަޙްމަދު	M	9C
+5	3739	މުސާ ޝަހުދު ބިން މަމްދޫޙް	M	9C
+6	3158	ޔޫޢާން ޢަލީ ނިފާޟް	M	9C
+7	3126	ޒާއިން އަޙްމަދު ޒިރާން	M	9C
+8	3092	ޢާއިޝަތު ޢިފާ ޢަލީމް	F	9C
+9	3123	ޢާއިޝަތު ރައުހާ ޢަލީ ރަޝީދު	F	9C
+10	3362	ޢާއިޝަތު ޝިމްހާ ހާޝިމް	F	9C
+11	3212	އާމިނަތު ޒީޝާ	F	9C
+12	3186	އާމިނަތު ރައީފާ	F	9C
+13	3207	އިފްޟާލް އަބްދުއްޝަކޫރު	F	9C
+14	3183	އިންޝާ މުޙައްމަދު ސަމީރު	F	9C
+15	4371	މަރްޔަމް  އާޔާ ނަޞީރު	F	9C
+16	3130	މަރްޔަމް މާއީ ޖާވިދު	F	9C
+17	3240	ނަވާލް ޢަބްދުލްޤާދިރު	F	9C
+18	3141	ޝާނާ ޝާޠިރު	F	9C
+1	3111	އަބާން ވަދޫދު މުޙައްމަދު ޢާމިރު	M	10A
+2	3166	އަފްރަލް އާދަމް	M	10A
+3	3160	އަޙްމަދު އިފްޢާލު ބިން ޢަބްދުއްރަޝީދު	M	10A
+4	3724	އަޙްމަދު މިޝްއަލް މުޙައްމަދު	M	10A
+5	3184	ޙުސައިން ނައިޝަމް ނަޢީމް	M	10A
+6	3234	ޙުސައިން ނިހާލު	M	10A
+7	3172	ޙުސައިން ޢުޤައިލް	M	10A
+8	3176	އިބްރާހީމް ޢައްފާން މުޙައްމަދު	M	10A
+9	3243	އިބްރާހީމް ޔޫނުސް	M	10A
+10	3113	ލިޒުހާން މުޙައްމަދު	M	10A
+11	3175	މުޙައްމަދު އަޙުޒަމް ޙަލީމް	M	10A
+12	3096	މުޙައްމަދު ނާއިޝް މޫސާ ނަޒީޙް	M	10A
+13	3075	މުޙައްމަދު ޛާކިރު އާދަމް ޞާލިޙް	M	10A
+14	3218	ޔޫސުފް ޔަޝާލް	M	10A
+15	3229	ޢާއިޝަތު އީޝާ	F	10A
+16	3134	ޢާއިޝަތު ހަމްނާ ހުސައިން	F	10A
+17	3225	އައިޒާ ލީން އަޒުހަމް	F	10A
+18	3205	އާމިނަތު އަފްލާ ޢަބްދުﷲ	F	10A
+19	3242	އާމިނަތު އީމާ މުޙައްމަދު	F	10A
+20	4370	އަޒްހާ އަޙްމަދު ޙަސަން	F	10A
+21	3178	ފާޠިމަތު މިންހާ މުޙައްމަދު	F	10A
+22	3139	ފާޠިމަތު ޝަރާ މުޙައްމަދު ޢަލީ	F	10A
+23	3169	ޙަލީމަތު ޙިލްމާ	F	10A
+24	3074	މަރްޔަމް އީޝަލް އަޙްމަދު އިބްރާހިމް	F	10A
+25	3171	މަރްޔަމް ޒާރާ ޒާހިރު	F	10A
+26	3102	ރަޝީދަތު މާހީ މޫސާ ޒާހިރު	F	10A
+27	3177	ރުޤިއްޔަތު ލުޔޫނާ	F	10A
+28	3772	ޔައިޝާ ޔާސިރު އިބްރާހިމް	F	10A
+1	3889	އަޙްމަދު އާއިލް ޢަދުނާނު	M	10C
+2	3757	އަޙްމަދު އަޒާން ބިން މުޙައްމަދު ނިމާލް	M	10C
+3	3201	އަޙްމަދު ޒަޔާން ޢަބްދުﷲ	M	10C
+4	3168	އަލްޠާފް އަކްމަލް ޙުސައިންރަޝީދު	M	10C
+5	3196	މުޙައްމަދު ޢާއިޛު އިޒްހާމް	M	10C
+6	3603	މުޙައްމަދު އަޔާން އަޙްމަދު	M	10C
+7	3194	މުޙައްމަދު ނަޞޫހު އިބްރާހީމް	M	10C
+8	3198	ޢާއިޝަތު ރައިޙާ ރަޝީދު	F	10C
+9	3179	ޢާއިޝަތު ސާޔާ މުޙައްމަދު	F	10C
+10	3098	ޢާއިޝަތު ސައިނާ އަޙްމަދު	F	10C
+11	3095	އާމިނަތު ލުޔޫނާ އިސްމާޢީލް	F	10C
+12	3188	އާމިނަތު ޝިޢުރާ ޝިފާޢު	F	10C
+13	3155	ޙަލީމަތު ޒަހާ ޙުސައިން އިމާދު	F	10C
+14	3238	މަރްޔަމް ނަޝްވާ ޢަބްދުލްވާޙިދު	F	10C
+15	3156	ރުޤިއްޔަތު ޒުހާ ޙުސައިން ޢިމާދު	F	10C
+16	4409	ޙަޔާ ޙުސައިން ޙަބީބް	F	10C
+1	4355	އަޙްމަދު އަލްޙާން ފަޔާޟް	M	11A
+2	4353	އަމާނުﷲ އީމާން ހާޝިމް މުޙައްމަދު	M	11A
+3	4354	މުޙައްމަދު އަކުމަލް ޢަބްދުﷲ	M	11A
+4	4351	މުޙައްމަދު ޝާއިން	M	11A
+5	4359	ޢާއިޝަތު ސުމާ ޢަލީ	F	11A
+6	4406	ރުޤިއްޔަތު ޝިފުރާ ޝިފާޢު	F	11A
+1	4356	އަޙްމަދު ޖިނާން އަބްދުލްވާޙިދު	M	11B
+2	4365	ޙަސަން ރާއިދު	M	11B
+3	4345	އިސްމާޢީލް ޒައިދު މުޙައްމަދު	M	11B
+4	4364	މުޙައްމަދު ޢަސަދުﷲ އަޙްމަދު ޝަރީފް	M	11B
+5	4357	މުޙައްމަދު ލައްޔާޙް	M	11B
+6	4349	މުޙައްމަދު ޝަނޫން ޝަރީފް	M	11B
+7	4358	އާމިނަތު ޢިޝާ އިޝާލް ޢަދުނާން މުޙައްމަދު	F	11B
+8	4348	އާމިނަތު މާޔާ ޢަބްދުލްމުޙްސިން	F	11B
+9	4360	އާމިނަތު ނުހުޒާ	F	11B
+10	4361	ފާޠިމަތު ދުންޔާ ޙަލީމް	F	11B
+11	4346	ޚަދީޖަތު ޝިބާ މުޙައްމަދު އިބްރާހީމް	F	11B
+13	4352	މަރްޔަމް ރީޝާ ޢަބްދުﷲ	F	11B
+14	4347	މަރްޔަމް ސިމްލާ	F	11B
+1	4393	އާމިނަތު ރަވްނާ	F	11C
+2	4395	ލައިސާ އަޙްމަދު	F	11C
+3	4397	އާލާ އާދަމް	F	11C
+4	4398	އާމިނަތު ޢުލާ ޢަބްދުލް އަލީމް	F	11C
+5	4401	ޒަމްޢަތު ޒޭބާ ޒިރާން	F	11C
+6	4392	މުޙައްމަދު ޒައިން ޙުސައިން	M	11C
+7	4406	ފާތިމަތު ޒާރާ މުހައްމަދު ހުސައިން	F	11C
+1	4388	ޢާއިޝަތު ޝުހާ އަޙްމަދު	F	11D
+2	4389	މަރްޔަމް ނައުހާ އިބްރާހީމް ރަޝީދު	F	11D
+3	4400	އަޙްމަދު އަހުނަފް އަޝްރަފް	M	11D
+4	4404	ޢާއިޝަތު ޒީކް	F	11D
+5	4403	އާއިޝަތު ޒަހާ މުޙައްމަދު ޒުހައިރު	F	11D
+6	4391	ޢާއިޝަތު ސުހާ ވަހީދު	F	11D
+7	4399	އަޙްމަދު ޢިޔާން މުޙައްމަދު	M	11D
+8	4402	މަރްޔަމް ރަފާހާ އިސްމާޢީލް	F	11D
+9	4394	ފާޠިމަތު މަނާލް ޢަބްދުލްމުޢީން	F	11D
+10	4390	ފާރިޙަތު ފައިޙާ މޫސާ	F	11D
+12	4405	އާމިނަތު މާލް ޙުސައިން	F	11D
+1	4198	ޙަސަން ޢަޠޫފް	M	12A
+2	4203	ޢާާއިޝަތު އަލްމާ ޢާޡިމް	F	12A
+3	4185	ޢާއިޝަތު ހަޝްމާ	F	12A
+4	4190	އާާމިނަތު ނީޒާ ޒާހިރު	F	12A
+5	4193	އާމިނަތު ސުދާ	F	12A
+6	4194	ފާޠިމަތު ރައިޙާން އަޙްމަދު ޢަބްދުއްޞަމަދު	F	12A
+7	4196	މަަރްޔަމް ލައިޘާ އަޙްމަދު	F	12A
+8	4191	މަރްޔަމް އުލްފާ ބިންތު މަމްދޫޙް	F	12A
+1	4204	އަޙްްމަދު ނިޔާފް ނިޒާރް	M	12B
+2	4199	އަޙްމަދު ޢުލްވާން	M	12B
+3	4202	އަހްމަދު ޒުލާލް	M	12B
+5	4187	މުޙއްމަދު އާޔަން ޙަބީބު	M	12B
+6	4192	މުޙައްމަދު މުފްލިޙް އިޔާޒު	M	12B
+7	4205	އާއިޝަތު މައިޙާ މާހިރު	F	12B
+8	4200	ޢައިޝަތު ޒާރާ އަހްމަދު ޒިރާން	F	12B
+9	4188		F	12B
+10	4186	ފާޠިމަތު ޢުލްޔާ މުޙައްމަދު	F	12B
+11	4201	ޙަލީމަތު ސާޔާ މުޙައްމަދު އިބްރާހީމް	F	12B
+12	4197	މަރިޔަމް ލަމްޔާ	F	12B
+1	4207	ޒަހްރާ މުޙައްމަދު ޒަހީން	F	12B
+1	4021	އަލްޔާން ޒައުލް ޙަމްދޫން	M	4A
+2	3891	ބިލާލް ބިން އިބްރާހިމް މުޢާޛު	M	5C
+8	3567	ޙުސައިން އަޒްހާން	M	6B
+9	4180	މުޙައްމަދު މިޝްއަލް ޝާހިދު	M	1A`;
+
+    // =======================================================================
+    // 2. HELPERS, FORMATTING & PERMISSIONS
+    // =======================================================================
+    function showToast(msg) {
+      const box = document.getElementById('toastBanner');
+      const txt = document.getElementById('toastText');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function showRuntimeError(msg) {
+      const box = document.getElementById('runtimeErrorBox');
+      const txt = document.getElementById('runtimeErrorText');
+      if (box && txt) {
+        txt.textContent = msg;
+        box.classList.remove('hidden');
+      }
+    }
+
+    window.addEventListener('error', (event) => {
+      showRuntimeError('ކުށެއް ދިމާވެއްޖެ: ' + (event.message || 'Unknown error'));
+    });
+
+    function formatPct(val) {
+      const num = Number.isFinite(Number(val)) ? Number(val) : 0;
+      return '%' + num.toFixed(1);
+    }
+
+    function formatNum(val) {
+      const num = Number.isFinite(Number(val)) ? Number(val) : 0;
+      return Number.isInteger(num) ? String(num) : num.toFixed(1);
+    }
+
+    function normalizeClassCode(raw) {
+      return String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+    }
+
+    function normalizeGender(raw) {
+      const g = String(raw || '').trim().toUpperCase();
+      if (g === 'F' || g === 'FEMALE' || g === 'އަންހެން') return 'F';
+      if (g === 'M' || g === 'MALE' || g === 'ފިރިހެން') return 'M';
+      return '';
+    }
+
+    function getGradeFromClassCode(classCode) {
+      const match = String(classCode || '').match(/^(\d{1,2})/);
+      return match ? match[1] : 'އެހެނިހ';
+    }
+
+    function parseLineTokens(line) {
+      const trimmed = String(line || '').trim();
+      if (!trimmed) return null;
+      let parts = trimmed.split('\t').map(s => s.trim());
+      if (parts.length < 4) {
+        parts = trimmed.split(',').map(s => s.trim());
+      }
+      if (parts.length < 4) {
+        parts = trimmed.split(/\s{2,}/).map(s => s.trim());
+      }
+      if (parts.length >= 5 && /^\d+$/.test(parts[0])) {
+        parts = parts.slice(1);
+      }
+      const indexNo = parts[0] || '';
+      const name = parts[1] || '';
+      const gender = normalizeGender(parts[2] || '');
+      const classCode = normalizeClassCode(parts[3] || '');
+      return { indexNo, name, gender, classCode };
+    }
+
+    function getUrlPermissions() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const role = (params.get('role') || '').toLowerCase();
+        const rawClasses = (params.get('class') || params.get('classes') || '').trim();
+        if (role === 'teacher' && rawClasses) {
+          const allowed = rawClasses.split(',').map(c => normalizeClassCode(c)).filter(Boolean);
+          return { isTeacherRestricted: true, allowedClasses: allowed };
+        }
+      } catch (e) {
+        // Fallback to admin
+      }
+      return { isTeacherRestricted: false, allowedClasses: [] };
+    }
+
+    const PERMISSIONS = getUrlPermissions();
+
+    function canAccessClass(classCode) {
+      if (!PERMISSIONS.isTeacherRestricted) return true;
+      return PERMISSIONS.allowedClasses.includes(normalizeClassCode(classCode));
+    }
+
+    // =======================================================================
+    // 3. STATE & STORAGE
+    // =======================================================================
+    const STORAGE_KEY = 'hurivaru_portal_v9';
+
+    function generateSampleMarks(seedIndex, maxMarks) {
+      const baseRatio = 0.45 + (((seedIndex * 7) % 48) / 100);
+      const l = Math.min(maxMarks.listening, Math.round((maxMarks.listening * Math.min(0.98, baseRatio + 0.05)) * 2) / 2);
+      const v = Math.min(maxMarks.viewing,   Math.round((maxMarks.viewing   * Math.min(0.98, baseRatio + 0.02)) * 2) / 2);
+      const r = Math.min(maxMarks.reading,   Math.round((maxMarks.reading   * Math.max(0.25, baseRatio - 0.04)) * 2) / 2);
+      const w = Math.min(maxMarks.writing,   Math.round((maxMarks.writing   * Math.max(0.20, baseRatio - 0.09)) * 2) / 2);
+      return { listening: l, viewing: v, reading: r, writing: w };
+    }
+
+    function createInitialState() {
+      const maxMarks = { listening: 25, viewing: 25, reading: 25, writing: 25 };
+      const classes = [];
+      const classMap = new Map();
+      const seenByClass = new Map();
+
+      const lines = RAW_ROSTER_LINES.split('\n');
+      let counter = 1;
+
+      for (const line of lines) {
+        const parsed = parseLineTokens(line);
+        if (!parsed || !parsed.classCode) continue;
+        const code = parsed.classCode;
+        if (!ALLOWED_ROSTER_CLASSES.has(code)) continue;
+        if (!classMap.has(code)) {
+          const clsObj = { code, students: [] };
+          classMap.set(code, clsObj);
+          classes.push(clsObj);
+          seenByClass.set(code, new Set());
+        }
+        const dedupKey = `${parsed.indexNo}__${parsed.name}`;
+        if (seenByClass.get(code).has(dedupKey)) continue;
+        seenByClass.get(code).add(dedupKey);
+
+        const cleanName = parsed.name || 'ނަން ނެތް ދަރިވަރު';
+        const cleanGender = parsed.gender || 'M';
+        classMap.get(code).students.push({
+          id: `${code}_${parsed.indexNo || counter}_${counter}`,
+          indexNo: parsed.indexNo || String(counter),
+          name: cleanName,
+          gender: cleanGender,
+          marks: generateSampleMarks(counter, maxMarks)
+        });
+        counter += 1;
+      }
+
+      const firstAccessible = classes.find(c => canAccessClass(c.code))?.code || (classes[0]?.code || '1A');
+
+      return {
+        maxMarks,
+        classes,
+        activeSection: 'bandeyri',
+        activeRosterClass: firstAccessible,
+        activeMarksClass: firstAccessible,
+        dashboardSelectedClass: firstAccessible,
+        dashboardSelectedGrade: 'ALL'
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('ޑޭޓާ ރައްކާކުރުމުގައި މައްސަލައެއް ދިމާވެއްޖެ.');
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.classes) || parsed.classes.length === 0) {
+          return createInitialState();
+        }
+        parsed.classes = parsed.classes.filter(c => ALLOWED_ROSTER_CLASSES.has(normalizeClassCode(c.code)));
+        if (parsed.classes.length === 0) {
+          return createInitialState();
+        }
+        parsed.maxMarks = Object.assign({ listening: 25, viewing: 25, reading: 25, writing: 25 }, parsed.maxMarks || {});
+        return parsed;
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    let appState = createInitialState();
+    let pendingBulkItems = [];
+    const chartInstances = {};
+
+    function resetPortalData() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      appState = createInitialState();
+      saveState();
+      renderAll();
+      showToast('ސާންޕަލް ކުލާސްތަކާއި މާކުސް އަލުން ލޯޑުކުރެވިއްޖެ.');
+    }
+
+    // =======================================================================
+    // 4. DIAGNOSTIC CALCULATIONS
+    // =======================================================================
+    function getTotalMaxMarks() {
+      return SKILL_KEYS.reduce((sum, k) => sum + (Number(appState.maxMarks[k]) || 0), 0);
+    }
+
+    function evaluateStudent(student) {
+      const marks = student.marks || {};
+      const maxM = appState.maxMarks;
+      let totalObtained = 0;
+      let hasInvalid = false;
+
+      const skillDetails = {};
+      const passedSkills = [];
+      const weakSkills = [];
+
+      for (const k of SKILL_KEYS) {
+        const rawVal = marks[k];
+        const val = (rawVal === '' || rawVal === null || rawVal === undefined) ? 0 : Number(rawVal);
+        const cap = Number(maxM[k]) || 0;
+        const invalid = !Number.isFinite(val) || val < 0 || val > cap;
+        if (invalid) hasInvalid = true;
+        const safeVal = Number.isFinite(val) ? val : 0;
+        totalObtained += safeVal;
+
+        const passThreshold = cap / 2;
+        const passed = safeVal >= passThreshold && cap > 0;
+        const pct = cap > 0 ? (safeVal / cap) * 100 : 0;
+
+        skillDetails[k] = {
+          value: safeVal,
+          max: cap,
+          pct,
+          passed,
+          invalid,
+          remark: passed ? 'ފާސް (½ މާކުސް ލިބިފައި)' : 'އިތުރު އެހީ ބޭނުންވާ'
+        };
+
+        if (passed) passedSkills.push(SKILL_META[k].label);
+        else weakSkills.push(SKILL_META[k].label);
+      }
+
+      const totalMax = getTotalMaxMarks();
+      const percentage = totalMax > 0 ? (totalObtained / totalMax) * 100 : 0;
+
+      let levelKey = 'LOW';
+      let levelLabel = 'އިތުރު އެހީ ބޭނުންވާ';
+      let levelBadgeClass = 'bg-red-100 text-red-800 border-red-200';
+
+      if (percentage >= 75) {
+        levelKey = 'HIGH';
+        levelLabel = 'މަތީ ފެންވަރު';
+        levelBadgeClass = 'bg-blue-100 text-blue-900 border-blue-200';
+      } else if (percentage >= 50) {
+        levelKey = 'MID';
+        levelLabel = 'މެދު ފެންވަރު';
+        levelBadgeClass = 'bg-sky-100 text-sky-900 border-sky-200';
+      }
+
+      const allFourPassed = SKILL_KEYS.every(k => skillDetails[k].passed);
+
+      return {
+        totalObtained,
+        totalMax,
+        percentage,
+        levelKey,
+        levelLabel,
+        levelBadgeClass,
+        hasInvalid,
+        allFourPassed,
+        skillDetails,
+        passedSkills,
+        weakSkills
+      };
+    }
+
+    function computeClassMetrics(clsObj) {
+      const students = clsObj.students || [];
+      const count = students.length;
+      if (count === 0) {
+        return {
+          code: clsObj.code,
+          count: 0,
+          avgPct: 0,
+          avgTotal: 0,
+          maxPct: 0,
+          minPct: 0,
+          masteryPct: 0,
+          skillPcts: { listening: 0, viewing: 0, reading: 0, writing: 0 },
+          skillRawTotals: { listening: 0, viewing: 0, reading: 0, writing: 0 },
+          weakestSkillKey: 'writing',
+          maleAvgPct: 0,
+          femaleAvgPct: 0
+        };
+      }
+
+      let sumPct = 0;
+      let sumTotal = 0;
+      let maxPct = -Infinity;
+      let minPct = Infinity;
+      let masteryCount = 0;
+
+      const skillPctSum = { listening: 0, viewing: 0, reading: 0, writing: 0 };
+      const skillRawSum = { listening: 0, viewing: 0, reading: 0, writing: 0 };
+
+      let maleSum = 0, maleCount = 0;
+      let femaleSum = 0, femaleCount = 0;
+
+      for (const st of students) {
+        const ev = evaluateStudent(st);
+        sumPct += ev.percentage;
+        sumTotal += ev.totalObtained;
+        if (ev.percentage > maxPct) maxPct = ev.percentage;
+        if (ev.percentage < minPct) minPct = ev.percentage;
+        if (ev.allFourPassed) masteryCount += 1;
+
+        for (const k of SKILL_KEYS) {
+          skillPctSum[k] += ev.skillDetails[k].pct;
+          skillRawSum[k] += ev.skillDetails[k].value;
+        }
+
+        if (st.gender === 'F') {
+          femaleSum += ev.percentage;
+          femaleCount += 1;
+        } else {
+          maleSum += ev.percentage;
+          maleCount += 1;
+        }
+      }
+
+      const skillPcts = {};
+      let weakestSkillKey = SKILL_KEYS[0];
+      let lowestSkillVal = Infinity;
+
+      for (const k of SKILL_KEYS) {
+        skillPcts[k] = skillPctSum[k] / count;
+        if (skillPcts[k] < lowestSkillVal) {
+          lowestSkillVal = skillPcts[k];
+          weakestSkillKey = k;
+        }
+      }
+
+      return {
+        code: clsObj.code,
+        count,
+        avgPct: sumPct / count,
+        avgTotal: sumTotal / count,
+        maxPct: maxPct === -Infinity ? 0 : maxPct,
+        minPct: minPct === Infinity ? 0 : minPct,
+        masteryPct: (masteryCount / count) * 100,
+        skillPcts,
+        skillRawTotals: skillRawSum,
+        weakestSkillKey,
+        maleAvgPct: maleCount > 0 ? maleSum / maleCount : 0,
+        femaleAvgPct: femaleCount > 0 ? femaleSum / femaleCount : 0
+      };
+    }
+
+    // =======================================================================
+    // 5. CHART RENDERING & COPY
+    // =======================================================================
+    function destroyChart(key) {
+      if (chartInstances[key]) {
+        chartInstances[key].destroy();
+        delete chartInstances[key];
+      }
+    }
+
+    function copyChartImage(canvasId, label) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) {
+        showToast('ގުރާފު ފެނިފައެއް ނެތް.');
+        return;
+      }
+      try {
+        canvas.toBlob(async (blob) => {
+          if (blob && navigator.clipboard && window.ClipboardItem) {
+            try {
+              await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+              showToast(`«${label}» ކޮޕީކުރެވިއްޖެ!`);
+              return;
+            } catch (e) {
+              // Fallback to download
+            }
+          }
+          const url = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${canvasId}.png`;
+          a.click();
+          showToast(`«${label}» PNG ފައިލެއްގެ ގޮތުގައި ޑައުންލޯޑުކުރެވިއްޖެ.`);
+        });
+      } catch (e) {
+        showToast('ގުރާފު ކޮޕީކުރުމުގައި މައްސަލައެއް ދިމާވެއްޖެ.');
+      }
+    }
+
+    function renderDashboard() {
+      const metricsList = appState.classes.map(computeClassMetrics);
+      const allStudents = appState.classes.flatMap(c => c.students || []);
+      const totalStudents = allStudents.length;
+
+      let schoolPctSum = 0;
+      let masteryStudents = 0;
+      const schoolSkillPctSum = { listening: 0, viewing: 0, reading: 0, writing: 0 };
+      const schoolSkillRawSum = { listening: 0, viewing: 0, reading: 0, writing: 0 };
+
+      for (const st of allStudents) {
+        const ev = evaluateStudent(st);
+        schoolPctSum += ev.percentage;
+        if (ev.allFourPassed) masteryStudents += 1;
+        for (const k of SKILL_KEYS) {
+          schoolSkillPctSum[k] += ev.skillDetails[k].pct;
+          schoolSkillRawSum[k] += ev.skillDetails[k].value;
+        }
+      }
+
+      const schoolAvgPct = totalStudents > 0 ? schoolPctSum / totalStudents : 0;
+      const schoolMasteryPct = totalStudents > 0 ? (masteryStudents / totalStudents) * 100 : 0;
+
+      const schoolSkillAvg = {};
+      let weakestKey = SKILL_KEYS[0];
+      let minSkillPct = Infinity;
+      for (const k of SKILL_KEYS) {
+        schoolSkillAvg[k] = totalStudents > 0 ? schoolSkillPctSum[k] / totalStudents : 0;
+        if (schoolSkillAvg[k] < minSkillPct) {
+          minSkillPct = schoolSkillAvg[k];
+          weakestKey = k;
+        }
+      }
+
+      document.getElementById('kpiSchoolAvg').textContent = formatPct(schoolAvgPct);
+      document.getElementById('kpiTotalStudents').textContent = String(totalStudents);
+      document.getElementById('kpiTotalClasses').textContent = `${appState.classes.length} ކުލާސް`;
+      document.getElementById('kpiMasteryRate').textContent = formatPct(schoolMasteryPct);
+      document.getElementById('kpiWeakestSkill').textContent = SKILL_META[weakestKey].label;
+      document.getElementById('kpiWeakestSkillAvg').textContent = `އެވްރެޖް: ${formatPct(minSkillPct === Infinity ? 0 : minSkillPct)}`;
+
+      // 1. School Class Average Chart
+      destroyChart('schoolClassAvg');
+      const ctx1 = document.getElementById('schoolClassAvgChart')?.getContext('2d');
+      if (ctx1) {
+        chartInstances.schoolClassAvg = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: metricsList.map(m => m.code),
+            datasets: [{
+              label: 'އެވްރެޖް އިންސައްތަ',
+              data: metricsList.map(m => Number(m.avgPct.toFixed(1))),
+              backgroundColor: '#1d4ed8',
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${ctx.dataset.label}: ${formatPct(ctx.raw)}`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { callback: (v) => formatPct(v) }
+              }
+            }
+          }
+        });
+      }
+
+      // 2. Whole School 4-Skill Line Chart across Classes
+      destroyChart('schoolFourSkillsLine');
+      const ctx2 = document.getElementById('schoolFourSkillsLineChart')?.getContext('2d');
+      if (ctx2) {
+        chartInstances.schoolFourSkillsLine = new Chart(ctx2, {
+          type: 'line',
+          data: {
+            labels: metricsList.map(m => m.code),
+            datasets: SKILL_KEYS.map(k => ({
+              label: SKILL_META[k].label,
+              data: metricsList.map(m => Number(m.skillPcts[k].toFixed(1))),
+              borderColor: SKILL_META[k].color,
+              backgroundColor: SKILL_META[k].color,
+              borderWidth: 2.5,
+              tension: 0.25,
+              pointRadius: 3
+            }))
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${ctx.dataset.label}: ${formatPct(ctx.raw)}`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { callback: (v) => formatPct(v) }
+              }
+            }
+          }
+        });
+      }
+
+      // Whole School 4-Skill Pie Chart
+      destroyChart('schoolFourSkillsPie');
+      const ctxPie = document.getElementById('schoolFourSkillsPieChart')?.getContext('2d');
+      const rawTotalsArr = SKILL_KEYS.map(k => Number(schoolSkillRawSum[k].toFixed(1)));
+      const grandRawTotal = rawTotalsArr.reduce((a, b) => a + b, 0);
+
+      if (ctxPie) {
+        chartInstances.schoolFourSkillsPie = new Chart(ctxPie, {
+          type: 'pie',
+          data: {
+            labels: SKILL_KEYS.map(k => SKILL_META[k].label),
+            datasets: [{
+              data: rawTotalsArr,
+              backgroundColor: SKILL_KEYS.map(k => SKILL_META[k].color),
+              borderColor: '#ffffff',
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    const val = Number(ctx.raw || 0);
+                    const sharePct = grandRawTotal > 0 ? (val / grandRawTotal) * 100 : 0;
+                    return `${ctx.label}: ${formatNum(val)} (${formatPct(sharePct)})`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      const pieCardsEl = document.getElementById('schoolSkillPieSummaryCards');
+      if (pieCardsEl) {
+        pieCardsEl.innerHTML = SKILL_KEYS.map(k => {
+          const rawVal = schoolSkillRawSum[k];
+          const sharePct = grandRawTotal > 0 ? (rawVal / grandRawTotal) * 100 : 0;
+          const skillAvg = schoolSkillAvg[k];
+          return `
+            <div class="rounded-xl p-3.5 border border-blue-100 bg-blue-50/40 flex items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full inline-block" style="background:${SKILL_META[k].color}"></span>
+                  <span class="font-bold text-slate-900 text-sm">${SKILL_META[k].label}</span>
+                </div>
+                <div class="text-xs text-slate-600 mt-1">ބައިގެ އެވްރެޖް: <strong>${formatPct(skillAvg)}</strong></div>
+              </div>
+              <div class="text-left">
+                <div class="text-sm font-bold text-slate-900">${formatPct(sharePct)}</div>
+                <div class="text-xs text-slate-500">ޖުމުލަ: ${formatNum(rawVal)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 3. Selected Class 4-Skill Line Chart
+      const classSelect = document.getElementById('dashboardClassSelect');
+      const chipsWrap = document.getElementById('dashboardClassChips');
+      if (!appState.classes.some(c => c.code === appState.dashboardSelectedClass)) {
+        appState.dashboardSelectedClass = appState.classes[0]?.code || '';
+      }
+      const selectedCode = appState.dashboardSelectedClass;
+      const selectedClassObj = appState.classes.find(c => c.code === selectedCode) || appState.classes[0];
+
+      if (classSelect) {
+        classSelect.innerHTML = appState.classes.map(c =>
+          `<option value="${c.code}" ${c.code === selectedCode ? 'selected' : ''}>${c.code}</option>`
+        ).join('');
+      }
+
+      if (chipsWrap) {
+        chipsWrap.innerHTML = appState.classes.map(c => {
+          const active = c.code === selectedCode;
+          return `<button type="button" onclick="selectDashboardClass('${c.code}')" class="px-3 py-1 rounded-xl text-xs font-bold transition ${active ? 'bg-blue-700 text-white' : 'bg-blue-50 text-blue-900 hover:bg-blue-100'}">${c.code}</button>`;
+        }).join('');
+      }
+
+      destroyChart('selectedClass');
+      const ctx3 = document.getElementById('selectedClassChart')?.getContext('2d');
+      if (ctx3 && selectedClassObj) {
+        const students = selectedClassObj.students || [];
+        chartInstances.selectedClass = new Chart(ctx3, {
+          type: 'line',
+          data: {
+            labels: students.map((s, idx) => `${idx + 1}. ${s.name}`),
+            datasets: SKILL_KEYS.map(k => ({
+              label: SKILL_META[k].label,
+              data: students.map(s => Number(evaluateStudent(s).skillDetails[k].pct.toFixed(1))),
+              borderColor: SKILL_META[k].color,
+              backgroundColor: SKILL_META[k].color,
+              borderWidth: 2.2,
+              tension: 0.2,
+              pointRadius: 2.5
+            }))
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              title: {
+                display: true,
+                text: `ކުލާސް ${selectedClassObj.code} — 4 ބައިގެ ފެންވަރު`
+              },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${ctx.dataset.label}: ${formatPct(ctx.raw)}`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { callback: (v) => formatPct(v) }
+              }
+            }
+          }
+        });
+      }
+
+      // 4. Per-Grade Class Line Charts
+      renderGradeLineCharts(metricsList);
+    }
+
+    function selectDashboardClass(code) {
+      appState.dashboardSelectedClass = code;
+      saveState();
+      renderDashboard();
+    }
+
+    function selectGradeOrClassView(val) {
+      appState.dashboardSelectedGrade = val || 'ALL';
+      if (appState.classes.some(c => c.code === val)) {
+        appState.dashboardSelectedClass = val;
+      }
+      saveState();
+      renderDashboard();
+    }
+
+    function renderGradeLineCharts(metricsList) {
+      const container = document.getElementById('gradeChartsGrid');
+      const selectEl = document.getElementById('gradeFilterSelect');
+      const chipsEl = document.getElementById('gradeFilterChips');
+      if (!container) return;
+
+      // Destroy previous grade charts
+      Object.keys(chartInstances).forEach(k => {
+        if (k.startsWith('gradeChart_')) {
+          destroyChart(k);
+        }
+      });
+
+      const gradeGroups = new Map();
+      for (const m of metricsList) {
+        const g = getGradeFromClassCode(m.code);
+        if (!gradeGroups.has(g)) gradeGroups.set(g, []);
+        gradeGroups.get(g).push(m);
+      }
+
+      const grades = Array.from(gradeGroups.keys()).sort((a, b) => Number(a) - Number(b));
+      const selectedView = appState.dashboardSelectedGrade || 'ALL';
+
+      if (selectEl) {
+        const gradeOptions = grades.map(g => `<option value="GRADE_${g}" ${selectedView === `GRADE_${g}` ? 'selected' : ''}>ގުރޭޑު ${g}</option>`).join('');
+        const classOptions = metricsList.map(m => `<option value="${m.code}" ${selectedView === m.code ? 'selected' : ''}>ކުލާސް ${m.code}</option>`).join('');
+        selectEl.innerHTML = `
+          <option value="ALL" ${selectedView === 'ALL' ? 'selected' : ''}>ގުރޭޑު / ކުލާސް އިޚުތިޔާރުކުރޭ (ހުރިހާ ގުރޭޑެއް)</option>
+          ${gradeOptions}
+          ${classOptions}
+        `;
+      }
+
+      if (chipsEl) {
+        chipsEl.innerHTML = [
+          `<button type="button" onclick="selectGradeOrClassView('ALL')" class="px-3 py-1 rounded-xl text-xs font-bold transition ${selectedView === 'ALL' ? 'bg-blue-700 text-white' : 'bg-blue-50 text-blue-900 hover:bg-blue-100'}">ހުރިހާ ގުރޭޑެއް</button>`,
+          ...grades.map(g => {
+            const key = `GRADE_${g}`;
+            const active = selectedView === key;
+            return `<button type="button" onclick="selectGradeOrClassView('${key}')" class="px-3 py-1 rounded-xl text-xs font-bold transition ${active ? 'bg-blue-700 text-white' : 'bg-blue-50 text-blue-900 hover:bg-blue-100'}">ގުރޭޑު ${g}</button>`;
+          }),
+          ...metricsList.map(m => {
+            const active = selectedView === m.code;
+            return `<button type="button" onclick="selectGradeOrClassView('${m.code}')" class="px-3 py-1 rounded-xl text-xs font-bold transition ${active ? 'bg-blue-900 text-white' : 'bg-sky-50 text-sky-900 hover:bg-sky-100'}">${m.code}</button>`;
+          })
+        ].join('');
+      }
+
+      // Determine which grades to render based on grade or class selection
+      let visibleGrades = grades;
+      let focusClassCode = null;
+      let singleClassView = null;
+      let isSingleGradeView = false;
+
+      if (selectedView.startsWith('GRADE_')) {
+        const targetGrade = selectedView.replace('GRADE_', '');
+        visibleGrades = grades.filter(g => g === targetGrade);
+        isSingleGradeView = true;
+      } else if (selectedView !== 'ALL') {
+        const matchedCls = metricsList.find(m => m.code === selectedView);
+        if (matchedCls) {
+          const targetGrade = getGradeFromClassCode(matchedCls.code);
+          visibleGrades = grades.filter(g => g === targetGrade);
+          focusClassCode = matchedCls.code;
+          singleClassView = matchedCls;
+        }
+      }
+
+      if (singleClassView) {
+        const g = getGradeFromClassCode(singleClassView.code);
+        const canvasId = `singleClassGradeCanvas_${singleClassView.code}`;
+        container.className = 'grid grid-cols-1 gap-6';
+        container.innerHTML = `
+          <div class="rounded-2xl border border-blue-200 bg-blue-50/25 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">ކުލާސް ${singleClassView.code} (ގުރޭޑު ${g}) — 4 ބައިގެ ލައިން ގުރާފު</h3>
+              <button type="button" onclick="copyChartImage('${canvasId}', 'ކުލާސް ${singleClassView.code} ގެ ލައިން ގުރާފު')" class="no-print px-2.5 py-1 rounded-lg text-xs font-semibold bg-white hover:bg-blue-50 text-blue-800 border border-blue-200">
+                ކޮޕީކުރޭ
+              </button>
+            </div>
+            <div class="relative h-72 w-full bg-white rounded-xl p-2 border border-blue-100">
+              <canvas id="${canvasId}"></canvas>
+            </div>
+          </div>
+        `;
+
+        const chartKey = `gradeChart_class_${singleClassView.code}`;
+        const ctx = document.getElementById(canvasId)?.getContext('2d');
+        if (ctx) {
+          const classIdx = metricsList.findIndex(m => m.code === singleClassView.code);
+          const lineColor = CLASS_LINE_PALETTE[(classIdx >= 0 ? classIdx : 0) % CLASS_LINE_PALETTE.length];
+          chartInstances[chartKey] = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels: SKILL_KEYS.map(k => SKILL_META[k].label),
+              datasets: [{
+                label: `ކުލާސް ${singleClassView.code}`,
+                data: SKILL_KEYS.map(k => Number(singleClassView.skillPcts[k].toFixed(1))),
+                borderColor: lineColor,
+                backgroundColor: lineColor,
+                borderWidth: 3,
+                tension: 0.25,
+                pointRadius: 5
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                tooltip: {
+                  callbacks: {
+                    label: (item) => `${item.dataset.label}: ${formatPct(item.raw)}`
+                  }
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 100,
+                  ticks: { callback: (v) => formatPct(v) }
+                }
+              }
+            }
+          });
+        }
+        return;
+      }
+
+      container.className = (visibleGrades.length === 1 || isSingleGradeView)
+        ? 'grid grid-cols-1 gap-6'
+        : 'grid grid-cols-1 md:grid-cols-2 gap-6';
+
+      container.innerHTML = visibleGrades.map(g => {
+        const canvasId = `gradeCanvas_${g}`;
+        const gradeClasses = gradeGroups.get(g) || [];
+        const classListLabel = gradeClasses.map(c => c.code).join('، ');
+        const headerTitle = isSingleGradeView
+          ? `ގުރޭޑު ${g} — ހިމެނޭ ކުލާސްތައް (${classListLabel})`
+          : `ގުރޭޑު ${g}`;
+        const chartHeightClass = isSingleGradeView ? 'h-80' : 'h-64';
+
+        return `
+          <div class="rounded-2xl border border-blue-200 bg-blue-50/25 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">${headerTitle}</h3>
+              <button type="button" onclick="copyChartImage('${canvasId}', 'ގުރޭޑު ${g} ގެ ގުރާފު')" class="no-print px-2.5 py-1 rounded-lg text-xs font-semibold bg-white hover:bg-blue-50 text-blue-800 border border-blue-200">
+                ކޮޕީކުރޭ
+              </button>
+            </div>
+            <div class="relative ${chartHeightClass} w-full bg-white rounded-xl p-2 border border-blue-100">
+              <canvas id="${canvasId}"></canvas>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      for (const g of visibleGrades) {
+        const gradeClasses = gradeGroups.get(g) || [];
+        const chartKey = `gradeChart_${g}`;
+        const ctx = document.getElementById(`gradeCanvas_${g}`)?.getContext('2d');
+        if (!ctx) continue;
+
+        const datasets = [];
+        gradeClasses.forEach((clsMetric, cIdx) => {
+          const lineColor = CLASS_LINE_PALETTE[cIdx % CLASS_LINE_PALETTE.length];
+          datasets.push({
+            label: `ކުލާސް ${clsMetric.code}`,
+            data: SKILL_KEYS.map(k => Number(clsMetric.skillPcts[k].toFixed(1))),
+            borderColor: lineColor,
+            backgroundColor: lineColor,
+            borderWidth: 3,
+            tension: 0.25,
+            pointRadius: 5
+          });
+        });
+
+        chartInstances[chartKey] = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: SKILL_KEYS.map(k => SKILL_META[k].label),
+            datasets
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: true,
+                position: 'top'
+              },
+              tooltip: {
+                callbacks: {
+                  label: (item) => `${item.dataset.label}: ${formatPct(item.raw)}`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { callback: (v) => formatPct(v) }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // =======================================================================
+    // 6. ROSTER MANAGEMENT & BULK PASTE
+    // =======================================================================
+    function renderRosterSection() {
+      const tabsEl = document.getElementById('rosterClassTabs');
+      if (!appState.classes.some(c => c.code === appState.activeRosterClass)) {
+        appState.activeRosterClass = appState.classes[0]?.code || '';
+      }
+      const activeCode = appState.activeRosterClass;
+
+      if (tabsEl) {
+        tabsEl.innerHTML = appState.classes.map(c => {
+          const allowed = canAccessClass(c.code);
+          const isActive = c.code === activeCode;
+          return `
+            <button type="button" onclick="selectRosterClass('${c.code}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 ${isActive ? 'bg-blue-700 text-white shadow' : 'bg-blue-50 text-blue-900 hover:bg-blue-100'}">
+              <span>${c.code}</span>
+              <span class="text-xs opacity-80">(${(c.students || []).length})</span>
+              ${!allowed ? '<span class="text-[11px] bg-black/20 px-1.5 py-0.2 rounded">ބެލުން</span>' : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      const activeCls = appState.classes.find(c => c.code === activeCode);
+      const search = (document.getElementById('rosterSearchInput')?.value || '').trim().toLowerCase();
+      const titleEl = document.getElementById('rosterCurrentClassTitle');
+      const tbody = document.getElementById('rosterStudentsTbody');
+
+      if (!activeCls) {
+        if (titleEl) titleEl.textContent = 'ކުލާހެއް ނެތް';
+        if (tbody) tbody.innerHTML = '';
+        return;
+      }
+
+      if (titleEl) titleEl.textContent = `ކުލާސް ${activeCls.code} — ދަރިވަރުންގެ ލިސްޓު (${(activeCls.students || []).length})`;
+
+      const editable = canAccessClass(activeCls.code);
+      const list = (activeCls.students || []).filter(st => {
+        if (!search) return true;
+        return String(st.name || '').toLowerCase().includes(search) || String(st.indexNo || '').toLowerCase().includes(search);
+      });
+
+      if (tbody) {
+        tbody.innerHTML = list.map((st, idx) => `
+          <tr class="hover:bg-blue-50/40">
+            <td class="p-3 text-slate-500">${idx + 1}</td>
+            <td class="p-3 font-semibold">${st.indexNo}</td>
+            <td class="p-3 font-bold text-slate-900">${st.name}</td>
+            <td class="p-3">${st.gender === 'F' ? 'އަންހެން (F)' : 'ފިރިހެން (M)'}</td>
+            <td class="p-3">${activeCls.code}</td>
+            <td class="p-3 no-print">
+              ${editable ? `
+                <button type="button" onclick="editStudent('${activeCls.code}', '${st.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-800 ml-1">ބަދަލުކުރޭ</button>
+                <button type="button" onclick="deleteStudent('${activeCls.code}', '${st.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-700">ފޮހެލާ</button>
+              ` : '<span class="text-xs text-slate-400">ހުއްދައެއް ނެތް</span>'}
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function selectRosterClass(code) {
+      appState.activeRosterClass = code;
+      saveState();
+      renderRosterSection();
+    }
+
+    function addNewClass() {
+      if (PERMISSIONS.isTeacherRestricted) {
+        showToast('މުދައްރިސުގެ ލިންކުން އާ ކުލާހެއް އިތުރުކުރުމުގެ ހުއްދައެއް ނެތް.');
+        return;
+      }
+      const input = document.getElementById('newClassNameInput');
+      const code = normalizeClassCode(input?.value);
+      if (!code) {
+        showToast('ކުލާހުގެ ނަން ލިޔުއްވާ.');
+        return;
+      }
+      if (appState.classes.some(c => c.code === code)) {
+        showToast(`«${code}» ކުލާސް ইতিমধ্যে އެބައޮތް.`);
+        return;
+      }
+      appState.classes.push({ code, students: [] });
+      appState.activeRosterClass = code;
+      appState.activeMarksClass = code;
+      if (input) input.value = '';
+      saveState();
+      renderAll();
+      showToast(`ކުލާސް «${code}» އިތުރުކުރެވިއްޖެ.`);
+    }
+
+    function deleteActiveClass() {
+      const code = appState.activeRosterClass;
+      if (!canAccessClass(code) || PERMISSIONS.isTeacherRestricted) {
+        showToast('މި ކުލާސް ފޮހެލުމުގެ ހުއްދައެއް ނެތް.');
+        return;
+      }
+      appState.classes = appState.classes.filter(c => c.code !== code);
+      appState.activeRosterClass = appState.classes[0]?.code || '';
+      appState.activeMarksClass = appState.classes[0]?.code || '';
+      saveState();
+      renderAll();
+      showToast(`ކުލާސް «${code}» ފޮހެލެވިއްޖެ.`);
+    }
+
+    function addSingleStudent() {
+      const indexNo = String(document.getElementById('singleIndexInput')?.value || '').trim();
+      const name = String(document.getElementById('singleNameInput')?.value || '').trim();
+      const gender = normalizeGender(document.getElementById('singleGenderInput')?.value || 'M') || 'M';
+      const classCode = normalizeClassCode(document.getElementById('singleClassInput')?.value || appState.activeRosterClass);
+
+      if (!name || !classCode) {
+        showToast('ދަރިވަރުގެ ނަމާއި ކުލާސް ލިޔުއްވާ.');
+        return;
+      }
+      if (!canAccessClass(classCode)) {
+        showToast(`«${classCode}» ކުލާހަށް ދަރިވަރުން އިތުރުކުރުމުގެ ހުއްދައެއް ނެތް.`);
+        return;
+      }
+
+      let clsObj = appState.classes.find(c => c.code === classCode);
+      if (!clsObj) {
+        clsObj = { code: classCode, students: [] };
+        appState.classes.push(clsObj);
+      }
+
+      clsObj.students.push({
+        id: `${classCode}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        indexNo: indexNo || String(clsObj.students.length + 1),
+        name,
+        gender,
+        marks: { listening: 0, viewing: 0, reading: 0, writing: 0 }
+      });
+
+      document.getElementById('singleIndexInput').value = '';
+      document.getElementById('singleNameInput').value = '';
+      appState.activeRosterClass = classCode;
+      saveState();
+      renderAll();
+      showToast(`«${name}» (${classCode}) ލިސްޓަށް އިތުރުކުރެވިއްޖެ.`);
+    }
+
+    function editStudent(classCode, studentId) {
+      if (!canAccessClass(classCode)) {
+        showToast('މި ކުލާހުގެ މަޢުލޫމާތު ބަދަލުކުރުމުގެ ހުއްދައެއް ނެތް.');
+        return;
+      }
+      const clsObj = appState.classes.find(c => c.code === classCode);
+      const st = clsObj?.students.find(s => s.id === studentId);
+      if (!st) return;
+
+      const updatedName = prompt('ދަރިވަރުގެ ނަން:', st.name);
+      if (updatedName === null) return;
+      const updatedIndex = prompt('އިންޑެކްސް ނަންބަރު:', st.indexNo);
+      if (updatedIndex === null) return;
+      const updatedGender = prompt('ޖިންސް (M / F):', st.gender);
+      if (updatedGender === null) return;
+
+      const normG = normalizeGender(updatedGender);
+      if (updatedName.trim()) st.name = updatedName.trim();
+      if (updatedIndex.trim()) st.indexNo = updatedIndex.trim();
+      if (normG) st.gender = normG;
+
+      saveState();
+      renderAll();
+      showToast('ދަރިވަރުގެ މަޢުލޫމާތު އަޕްޑޭޓުކުރެވިއްޖެ.');
+    }
+
+    function deleteStudent(classCode, studentId) {
+      if (!canAccessClass(classCode)) {
+        showToast('މި ކުލާހުގެ ދަރިވަރަކު އުނިކުރުމުގެ ހުއްދައެއް ނެތް.');
+        return;
+      }
+      const clsObj = appState.classes.find(c => c.code === classCode);
+      if (!clsObj) return;
+      clsObj.students = clsObj.students.filter(s => s.id !== studentId);
+      saveState();
+      renderAll();
+      showToast('ދަރިވަރު ލިސްޓުން އުނިކުރެވިއްޖެ.');
+    }
+
+    function handleRosterFileUpload(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const ta = document.getElementById('bulkPasteTextarea');
+        if (ta) {
+          ta.value = String(e.target?.result || '');
+          previewBulkRoster();
+        }
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function previewBulkRoster() {
+      const rawText = document.getElementById('bulkPasteTextarea')?.value || '';
+      const lines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) {
+        showToast('ޕޭސްޓުކުރާނެ ލިސްޓެއް ނެތް.');
+        return;
+      }
+
+      pendingBulkItems = lines.map((line, i) => {
+        const item = parseLineTokens(line) || { indexNo: '', name: '', gender: '', classCode: '' };
+        const errors = [];
+        if (!item.indexNo) errors.push('އިންޑެކްސް ނެތް');
+        if (!item.name) errors.push('ނަން ނެތް');
+        if (!item.gender) errors.push('ޖިންސް (M/F) ނުބरोबर');
+        if (!item.classCode) errors.push('ކުލާސް ނެތް');
+        if (item.classCode && !canAccessClass(item.classCode)) errors.push('ކުލާހުގެ ހުއްދައެއް ނެތް');
+
+        return {
+          rowNum: i + 1,
+          ...item,
+          valid: errors.length === 0,
+          statusText: errors.length === 0 ? 'ރަނގަޅު' : errors.join('، ')
+        };
+      });
+
+      const validCount = pendingBulkItems.filter(x => x.valid).length;
+      const invalidCount = pendingBulkItems.length - validCount;
+      const uniqueClasses = [...new Set(pendingBulkItems.filter(x => x.valid).map(x => x.classCode))];
+
+      document.getElementById('bulkPreviewSummary').textContent =
+        `ޖުމުލަ ${pendingBulkItems.length} ރޮނގު — ރަނގަޅު: ${validCount} | ކުށް: ${invalidCount} | ކުލާސްތައް: ${uniqueClasses.join(', ') || '-'}`;
+
+      document.getElementById('bulkPreviewTbody').innerHTML = pendingBulkItems.map(item => `
+        <tr class="${item.valid ? '' : 'bg-red-50/70'}">
+          <td class="p-2">${item.rowNum}</td>
+          <td class="p-2">${item.indexNo || '-'}</td>
+          <td class="p-2 font-semibold">${item.name || '-'}</td>
+          <td class="p-2">${item.gender || '-'}</td>
+          <td class="p-2">${item.classCode || '-'}</td>
+          <td class="p-2 font-bold ${item.valid ? 'text-blue-700' : 'text-red-600'}">${item.statusText}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('bulkPreviewContainer').classList.remove('hidden');
+    }
+
+    function clearBulkPreview() {
+      pendingBulkItems = [];
+      const ta = document.getElementById('bulkPasteTextarea');
+      if (ta) ta.value = '';
+      document.getElementById('bulkPreviewContainer').classList.add('hidden');
+    }
+
+    function confirmBulkImport() {
+      const validItems = pendingBulkItems.filter(x => x.valid);
+      if (validItems.length === 0) {
+        showToast('ސޭވްކުރެވޭނެ ރަނގަޅު ރޮނގެއް ނެތް.');
+        return;
+      }
+
+      let addedCount = 0;
+      for (const item of validItems) {
+        let clsObj = appState.classes.find(c => c.code === item.classCode);
+        if (!clsObj) {
+          clsObj = { code: item.classCode, students: [] };
+          appState.classes.push(clsObj);
+        }
+        clsObj.students.push({
+          id: `${item.classCode}_${item.indexNo}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          indexNo: item.indexNo,
+          name: item.name,
+          gender: item.gender,
+          marks: { listening: 0, viewing: 0, reading: 0, writing: 0 }
+        });
+        addedCount += 1;
+      }
+
+      appState.activeRosterClass = validItems[0].classCode;
+      saveState();
+      clearBulkPreview();
+      renderAll();
+      showToast(`${addedCount} ދަރިވަރުން ކުލާސްތަކަށް އަޕްލޯޑުކުރެވިއްޖެ.`);
+    }
+
+    // =======================================================================
+    // 7. SHEET MARKS GRID
+    // =======================================================================
+    function updateSkillMaxMark(skillKey, rawVal) {
+      const num = Number(rawVal);
+      if (!Number.isFinite(num) || num <= 0) {
+        showToast('ޖުމުލަ މާކުސް ވާންވާނީ 0 އަށް ވުރެ ބޮޑު އަދަދަކަށެވެ.');
+        renderMarksSection();
+        return;
+      }
+      appState.maxMarks[skillKey] = num;
+      saveState();
+      renderMarksSection();
+      renderDashboard();
+      renderAnalysisSection();
+    }
+
+    function renderMarksSection() {
+      const tabsEl = document.getElementById('marksClassTabs');
+      if (!appState.classes.some(c => c.code === appState.activeMarksClass)) {
+        appState.activeMarksClass = appState.classes.find(c => canAccessClass(c.code))?.code || appState.classes[0]?.code || '';
+      }
+      const activeCode = appState.activeMarksClass;
+
+      if (tabsEl) {
+        tabsEl.innerHTML = appState.classes.map(c => {
+          const allowed = canAccessClass(c.code);
+          const isActive = c.code === activeCode;
+          return `
+            <button type="button" onclick="selectMarksClass('${c.code}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${isActive ? 'bg-blue-700 text-white shadow' : 'bg-blue-50 text-blue-900 hover:bg-blue-100'}">
+              ${c.code} ${!allowed ? '🔒' : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('maxMarkListening').value = appState.maxMarks.listening;
+      document.getElementById('maxMarkViewing').value = appState.maxMarks.viewing;
+      document.getElementById('maxMarkReading').value = appState.maxMarks.reading;
+      document.getElementById('maxMarkWriting').value = appState.maxMarks.writing;
+      document.getElementById('autoTotalMaxMarks').textContent = formatNum(getTotalMaxMarks());
+
+      document.getElementById('thSkillListening').textContent = `އަޑުއެހުން (${formatNum(appState.maxMarks.listening)})`;
+      document.getElementById('thSkillViewing').textContent   = `ބެލުން (${formatNum(appState.maxMarks.viewing)})`;
+      document.getElementById('thSkillReading').textContent   = `ކިޔުން (${formatNum(appState.maxMarks.reading)})`;
+      document.getElementById('thSkillWriting').textContent   = `ލިޔުން (${formatNum(appState.maxMarks.writing)})`;
+
+      const clsObj = appState.classes.find(c => c.code === activeCode);
+      const tbody = document.getElementById('marksSheetTbody');
+      const alertBox = document.getElementById('marksValidationAlert');
+      const titleEl = document.getElementById('marksGridClassTitle');
+
+      if (!clsObj || !tbody) return;
+      const editable = canAccessClass(clsObj.code);
+      if (titleEl) {
+        titleEl.textContent = `ކުލާސް ${clsObj.code} — މާކުސް ޝީޓު ${!editable ? '(މި ކުލާހަށް މާކުސް ޖެހުމުގެ ހުއްދައެއް ނެތް)' : ''}`;
+      }
+
+      let anyInvalid = false;
+
+      tbody.innerHTML = (clsObj.students || []).map((st, rIdx) => {
+        const ev = evaluateStudent(st);
+        if (ev.hasInvalid) anyInvalid = true;
+
+        const skillInputs = SKILL_KEYS.map((k, cIdx) => {
+          const val = st.marks?.[k] ?? '';
+          const invClass = ev.skillDetails[k].invalid ? 'invalid-mark' : '';
+          return `
+            <td class="p-1.5 w-24">
+              <input
+                type="number"
+                step="0.5"
+                data-row="${rIdx}"
+                data-col="${cIdx}"
+                value="${val}"
+                ${editable ? '' : 'disabled'}
+                onkeydown="handleGridKeyDown(event, ${rIdx}, ${cIdx})"
+                onchange="handleMarkChange('${clsObj.code}', '${st.id}', '${k}', this.value)"
+                class="sheet-input ${invClass}"
+              />
+            </td>
+          `;
+        }).join('');
+
+        const remarksText = SKILL_KEYS.map(k =>
+          `${SKILL_META[k].label}: ${ev.skillDetails[k].remark}`
+        ).join(' • ');
+
+        return `
+          <tr class="hover:bg-blue-50/30">
+            <td class="p-2.5 text-slate-500">${rIdx + 1}</td>
+            <td class="p-2.5 font-semibold">${st.indexNo}</td>
+            <td class="p-2.5 font-bold text-slate-900">${st.name}</td>
+            ${skillInputs}
+            <td class="p-2.5 text-center font-bold text-slate-900">${formatNum(ev.totalObtained)} / ${formatNum(ev.totalMax)}</td>
+            <td class="p-2.5 text-center font-bold text-blue-800">${formatPct(ev.percentage)}</td>
+            <td class="p-2.5 text-center">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold border ${ev.levelBadgeClass}">
+                ${ev.levelLabel}
+              </span>
+            </td>
+            <td class="p-2.5 text-xs text-slate-600">${remarksText}</td>
+          </tr>
+        `;
+      }).join('');
+
+      if (alertBox) {
+        alertBox.classList.toggle('hidden', !anyInvalid);
+      }
+    }
+
+    function selectMarksClass(code) {
+      appState.activeMarksClass = code;
+      saveState();
+      renderMarksSection();
+    }
+
+    function handleMarkChange(classCode, studentId, skillKey, rawVal) {
+      if (!canAccessClass(classCode)) {
+        showToast(`«${classCode}» ކުލާހަށް މާކުސް އެންޓަރކުރުމުގެ ހުއްދައެއް ނެތް.`);
+        renderMarksSection();
+        return;
+      }
+      const clsObj = appState.classes.find(c => c.code === classCode);
+      const st = clsObj?.students.find(s => s.id === studentId);
+      if (!st) return;
+
+      const num = rawVal === '' ? 0 : Number(rawVal);
+      const cap = Number(appState.maxMarks[skillKey]) || 0;
+
+      if (!Number.isFinite(num) || num < 0 || num > cap) {
+        showToast(`އިންޒާރު: «${SKILL_META[skillKey].label}» ގެ މާކުސް ވާންވާނީ 0 އާއި ${formatNum(cap)} އާ ދެމެދުގެ އަދަދަކަށެވެ.`);
+      }
+
+      st.marks = st.marks || {};
+      st.marks[skillKey] = rawVal === '' ? '' : num;
+      saveState();
+      renderMarksSection();
+      renderDashboard();
+      renderAnalysisSection();
+    }
+
+    function handleGridKeyDown(event, row, col) {
+      const totalCols = SKILL_KEYS.length;
+      let nextRow = row;
+      let nextCol = col;
+
+      if (event.key === 'Enter' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        nextRow = row + 1;
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        nextRow = row - 1;
+      } else if (event.key === 'ArrowLeft') {
+        // In RTL, moving visually left goes to next skill column
+        event.preventDefault();
+        nextCol = col + 1;
+      } else if (event.key === 'ArrowRight') {
+        // In RTL, moving visually right goes to previous skill column
+        event.preventDefault();
+        nextCol = col - 1;
+      } else {
+        return;
+      }
+
+      if (nextCol >= totalCols) {
+        nextCol = 0;
+        nextRow += 1;
+      } else if (nextCol < 0) {
+        nextCol = totalCols - 1;
+        nextRow -= 1;
+      }
+
+      const target = document.querySelector(`#marksSheetTbody input[data-row="${nextRow}"][data-col="${nextCol}"]`);
+      if (target && !target.disabled) {
+        target.focus();
+        target.select();
+      }
+    }
+
+    // =======================================================================
+    // 8. DIAGNOSTIC ANALYSIS & REPORT
+    // =======================================================================
+    function renderAnalysisSection() {
+      const selectEl = document.getElementById('reportClassSelect');
+      if (selectEl) {
+        const currentVal = selectEl.value || appState.activeMarksClass || appState.classes[0]?.code || '';
+        selectEl.innerHTML = appState.classes.map(c =>
+          `<option value="${c.code}" ${c.code === currentVal ? 'selected' : ''}>ކުލާސް ${c.code}</option>`
+        ).join('');
+      }
+
+      const selectedCode = selectEl?.value || appState.classes[0]?.code || '';
+      const clsObj = appState.classes.find(c => c.code === selectedCode) || appState.classes[0];
+      const summaryCardsEl = document.getElementById('classSummaryCards');
+      const diagTbody = document.getElementById('studentDiagnosticTbody');
+
+      if (!clsObj) return;
+      const metrics = computeClassMetrics(clsObj);
+
+      if (summaryCardsEl) {
+        summaryCardsEl.innerHTML = `
+          <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-sm">
+            <div class="text-xs text-blue-700 font-semibold">ކުލާހުގެ އެވްރެޖް</div>
+            <div class="text-2xl font-bold text-slate-900 mt-1">${formatPct(metrics.avgPct)}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${formatNum(metrics.avgTotal)} / ${formatNum(getTotalMaxMarks())}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-sm">
+            <div class="text-xs text-blue-700 font-semibold">އެންމެ މަތީ މާކުސް</div>
+            <div class="text-2xl font-bold text-blue-900 mt-1">${formatPct(metrics.maxPct)}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-sm">
+            <div class="text-xs text-blue-700 font-semibold">އެންމެ ދަށް މާކުސް</div>
+            <div class="text-2xl font-bold text-red-600 mt-1">${formatPct(metrics.minPct)}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-sm">
+            <div class="text-xs text-blue-700 font-semibold">މާސްޓަރީ އިންސައްތަ</div>
+            <div class="text-2xl font-bold text-slate-900 mt-1">${formatPct(metrics.masteryPct)}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-sm">
+            <div class="text-xs text-blue-700 font-semibold">އެންމެ ބަލިކަށި ބައި</div>
+            <div class="text-xl font-bold text-red-600 mt-1">${SKILL_META[metrics.weakestSkillKey].label}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${formatPct(metrics.skillPcts[metrics.weakestSkillKey])}</div>
+          </div>
+        `;
+      }
+
+      // Gender comparison chart
+      destroyChart('genderComparison');
+      const ctxGender = document.getElementById('genderComparisonChart')?.getContext('2d');
+      if (ctxGender) {
+        chartInstances.genderComparison = new Chart(ctxGender, {
+          type: 'bar',
+          data: {
+            labels: ['ފިރިހެން (M)', 'އަންހެން (F)'],
+            datasets: [{
+              label: `ކުލާސް ${clsObj.code} އެވްރެޖް`,
+              data: [Number(metrics.maleAvgPct.toFixed(1)), Number(metrics.femaleAvgPct.toFixed(1))],
+              backgroundColor: ['#2563eb', '#db2777'],
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: { label: (c) => `${c.label}: ${formatPct(c.raw)}` }
+              }
+            },
+            scales: {
+              y: { beginAtZero: true, max: 100, ticks: { callback: (v) => formatPct(v) } }
+            }
+          }
+        });
+      }
+
+      // Cross-class comparison chart
+      destroyChart('crossClassComparison');
+      const allMetrics = appState.classes.map(computeClassMetrics);
+      const ctxCross = document.getElementById('crossClassComparisonChart')?.getContext('2d');
+      if (ctxCross) {
+        chartInstances.crossClassComparison = new Chart(ctxCross, {
+          type: 'bar',
+          data: {
+            labels: allMetrics.map(m => m.code),
+            datasets: [{
+              label: 'އެވްރެޖް އިންސައްތަ',
+              data: allMetrics.map(m => Number(m.avgPct.toFixed(1))),
+              backgroundColor: allMetrics.map(m => m.code === clsObj.code ? '#1e3a8a' : '#60a5fa'),
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: { label: (c) => `${c.label}: ${formatPct(c.raw)}` }
+              }
+            },
+            scales: {
+              y: { beginAtZero: true, max: 100, ticks: { callback: (v) => formatPct(v) } }
+            }
+          }
+        });
+      }
+
+      // Individual student diagnostic table
+      const levelFilter = document.getElementById('reportLevelFilter')?.value || 'ALL';
+      const searchFilter = (document.getElementById('reportSearchInput')?.value || '').trim().toLowerCase();
+
+      const filteredStudents = (clsObj.students || []).filter(st => {
+        const ev = evaluateStudent(st);
+        if (levelFilter !== 'ALL' && ev.levelKey !== levelFilter) return false;
+        if (searchFilter) {
+          const matchName = String(st.name || '').toLowerCase().includes(searchFilter);
+          const matchIdx = String(st.indexNo || '').toLowerCase().includes(searchFilter);
+          if (!matchName && !matchIdx) return false;
+        }
+        return true;
+      });
+
+      if (diagTbody) {
+        diagTbody.innerHTML = filteredStudents.map((st, idx) => {
+          const ev = evaluateStudent(st);
+          return `
+            <tr class="hover:bg-blue-50/40">
+              <td class="p-2.5 text-slate-500">${idx + 1}</td>
+              <td class="p-2.5 font-semibold">${st.indexNo}</td>
+              <td class="p-2.5 font-bold text-slate-900">${st.name}</td>
+              <td class="p-2.5">${st.gender === 'F' ? 'އަންހެން' : 'ފިރިހެން'}</td>
+              <td class="p-2.5 text-center font-bold">${formatNum(ev.totalObtained)} / ${formatNum(ev.totalMax)} (${formatPct(ev.percentage)})</td>
+              <td class="p-2.5 text-blue-900 font-semibold">${ev.passedSkills.length ? ev.passedSkills.join('، ') : '-'}</td>
+              <td class="p-2.5 text-red-700 font-semibold">${ev.weakSkills.length ? ev.weakSkills.join('، ') : 'ނެތް (ހުރިހާ ބަޔަކުން ފާސް)'}</td>
+              <td class="p-2.5">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold border ${ev.levelBadgeClass}">
+                  ${ev.levelLabel}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    // =======================================================================
+    // 9. EXPORT, IMPORT & TEACHER SHARE MODAL
+    // =======================================================================
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hurivaru-diagnostic-report.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON ފައިލް ޑައުންލޯޑުކުރެވިއްޖެ.');
+    }
+
+    function exportCSV() {
+      const headers = ['Class', 'Index', 'Name', 'Gender', 'Listening', 'Viewing', 'Reading', 'Writing', 'Total', 'Percentage', 'Level'];
+      const rows = [headers.join(',')];
+
+      for (const clsObj of appState.classes) {
+        for (const st of (clsObj.students || [])) {
+          const ev = evaluateStudent(st);
+          const line = [
+            clsObj.code,
+            st.indexNo,
+            `"${String(st.name || '').replace(/"/g, '""')}"`,
+            st.gender,
+            ev.skillDetails.listening.value,
+            ev.skillDetails.viewing.value,
+            ev.skillDetails.reading.value,
+            ev.skillDetails.writing.value,
+            ev.totalObtained,
+            ev.percentage.toFixed(1),
+            `"${ev.levelLabel}"`
+          ].join(',');
+          rows.push(line);
+        }
+      }
+
+      const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hurivaru-diagnostic-marks.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV ފައިލް ޑައުންލޯޑުކުރެވިއްޖެ.');
+    }
+
+    function openShareModal() {
+      const modal = document.getElementById('shareModal');
+      const wrap = document.getElementById('shareClassCheckboxes');
+      if (!modal || !wrap) return;
+
+      wrap.innerHTML = appState.classes.map((c, idx) => `
+        <label class="flex items-center gap-1.5 text-xs font-bold text-slate-800 cursor-pointer bg-white p-2 rounded-lg border border-blue-100">
+          <input type="checkbox" value="${c.code}" ${idx === 0 ? 'checked' : ''} onchange="updateGeneratedTeacherLink()" class="teacher-cls-cb rounded text-blue-700" />
+          <span>${c.code}</span>
+        </label>
+      `).join('');
+
+      updateGeneratedTeacherLink();
+      modal.classList.remove('hidden');
+    }
+
+    function closeShareModal() {
+      document.getElementById('shareModal')?.classList.add('hidden');
+    }
+
+    function updateGeneratedTeacherLink() {
+      const checked = Array.from(document.querySelectorAll('.teacher-cls-cb:checked')).map(el => el.value);
+      const base = window.location.href.split('?')[0];
+      const linkInput = document.getElementById('generatedTeacherLink');
+      if (linkInput) {
+        linkInput.value = checked.length ? `${base}?role=teacher&class=${encodeURIComponent(checked.join(','))}` : base;
+      }
+    }
+
+    function copyTeacherLink() {
+      const input = document.getElementById('generatedTeacherLink');
+      if (!input) return;
+      input.select();
+      document.execCommand('copy');
+      showToast('މުދައްރިސުގެ ލިންކު ކޮޕީކުރެވިއްޖެ!');
+    }
+
+    // =======================================================================
+    // 10. NAVIGATION & INITIALIZATION
+    // =======================================================================
+    function switchSection(sectionName) {
+      appState.activeSection = sectionName;
+      const sections = ['bandeyri', 'roster', 'marks', 'analysis'];
+      for (const s of sections) {
+        const el = document.getElementById(`section-${s}`);
+        const tab = document.getElementById(`tab-${s}`);
+        if (el) el.classList.toggle('hidden', s !== sectionName);
+        if (tab) {
+          if (s === sectionName) {
+            tab.className = 'nav-tab px-4 py-2.5 rounded-xl text-sm font-bold transition bg-white text-slate-900 shadow';
+          } else {
+            tab.className = 'nav-tab px-4 py-2.5 rounded-xl text-sm font-bold transition bg-white/10 text-blue-100 hover:bg-white/20';
+          }
+        }
+      }
+      if (sectionName === 'bandeyri') renderDashboard();
+      if (sectionName === 'roster') renderRosterSection();
+      if (sectionName === 'marks') renderMarksSection();
+      if (sectionName === 'analysis') renderAnalysisSection();
+    }
+
+    function renderAll() {
+      const badge = document.getElementById('permissionBadge');
+      if (badge) {
+        if (PERMISSIONS.isTeacherRestricted) {
+          badge.textContent = `މުދައްރިސް ވިއު — ހުއްދަ ކުލާސްތައް: ${PERMISSIONS.allowedClasses.join(', ')}`;
+        } else {
+          badge.textContent = 'ހުރިހާ ކުލާހަކަށް ހުއްދަ އޮތް އެޑްމިން ވިއު';
+        }
+      }
+      renderDashboard();
+      renderRosterSection();
+      renderMarksSection();
+      renderAnalysisSection();
+      switchSection(appState.activeSection || 'bandeyri');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        ['hurivaru_portal_v1', 'hurivaru_portal_v2', 'hurivaru_portal_v3', 'hurivaru_portal_v4', 'hurivaru_portal_v5', 'hurivaru_portal_v6', 'hurivaru_portal_v7', 'hurivaru_portal_v8'].forEach(k => localStorage.removeItem(k));
+      } catch (e) {}
+      appState = loadState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
